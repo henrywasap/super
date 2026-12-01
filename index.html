@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Foca Feliz ERP</title>
+
+<!-- Lector de códigos -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+
+/* =====================================================
+   FOCA FELIZ ERP
+   Diseño General
+===================================================== */
+
+:root{
+    --primario:#0A7C86;
+    --secundario:#F4A261;
+    --verde:#2A9D8F;
+    --rojo:#D62828;
+    --gris:#f4f6f8;
+    --oscuro:#222;
+    --blanco:#fff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI,Arial,sans-serif;
+    background:var(--gris);
+    color:#333;
+}
+
+header{
+    background:var(--primario);
+    color:white;
+    padding:20px;
+}
+
+header h1{
+    font-size:28px;
+}
+
+header p{
+    opacity:.9;
+}
+
+nav{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+nav button{
+    border:none;
+    cursor:pointer;
+    padding:10px 18px;
+    border-radius:8px;
+    background:white;
+    color:var(--primario);
+    font-weight:bold;
+}
+
+nav button.active{
+    background:var(--secundario);
+    color:white;
+}
+
+.container{
+    padding:20px;
+}
+
+.modulo{
+    display:none;
+}
+
+.modulo.active{
+    display:block;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+input,
+select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    margin-bottom:10px;
+}
+
+button{
+    cursor:pointer;
+}
+
+.btn{
+    background:var(--primario);
+    color:white;
+    border:none;
+    border-radius:6px;
+    padding:10px 15px;
+}
+
+.btn-danger{
+    background:var(--rojo);
+}
+
+.btn-success{
+    background:var(--verde);
+}
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table th{
+    background:#eee;
+}
+
+.table td,
+.table th{
+    padding:10px;
+    border:1px solid #ddd;
+}
+
+.stock-bajo{
+    background:#ffdede !important;
+    color:#a80000;
+    font-weight:bold;
+}
+
+.total-box{
+    background:#f7f7f7;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.total-box h3{
+    margin-bottom:10px;
+}
+
+.alerta{
+    background:#ffd9d9;
+    color:#b00;
+    padding:8px;
+    border-radius:6px;
+    margin-top:5px;
+}
+
+#reader{
+    width:100%;
+}
+
+.historial-item{
+    border-bottom:1px solid #ddd;
+    padding:10px 0;
+}
+
+@media(max-width:900px){
+
+.grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<h1>🦭 Foca Feliz ERP</h1>
+<p>Sistema ERP y Punto de Venta para Mini Súper</p>
+
+<nav>
+
+<button class="tab active"
+data-target="ventas">
+Ventas POS
+</button>
+
+<button class="tab"
+data-target="inventario">
+Inventario
+</button>
+
+<button class="tab"
+data-target="cierre">
+Cierre de Caja
+</button>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<!-- =====================================================
+     VENTAS
+===================================================== -->
+
+<section id="ventas"
+class="modulo active">
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Escáner</h2>
+
+<div id="reader"></div>
+
+<button class="btn"
+id="btnIniciarCamara">
+Activar Cámara
+</button>
+
+<button class="btn btn-danger"
+id="btnDetenerCamara">
+Detener Cámara
+</button>
+
+<hr style="margin:20px 0">
+
+<h3>Código manual</h3>
+
+<input
+id="codigoManual"
+placeholder="Código de barras">
+
+<button
+class="btn"
+id="btnAgregarManual">
+Agregar Producto
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Ticket de Venta</h2>
+
+<table class="table">
+
+<thead>
+<tr>
+<th>Producto</th>
+<th>Cant.</th>
+<th>Total</th>
+<th></th>
+</tr>
+</thead>
+
+<tbody id="carritoBody">
+</tbody>
+
+</table>
+
+<div class="total-box">
+
+<h3>
+Subtotal:
+$<span id="subtotal">0.00</span>
+</h3>
+
+<label>Método de Pago</label>
+
+<select id="metodoPago">
+<option>Efectivo</option>
+<option>Tarjeta</option>
+</select>
+
+<div id="bloqueEfectivo">
+
+<label>Monto recibido</label>
+
+<input
+type="number"
+step="0.01"
+id="montoRecibido">
+
+<p>
+Cambio:
+<strong>
+$<span id="cambio">0.00</span>
+</strong>
+</p>
+
+</div>
+
+<br>
+
+<button
+class="btn btn-success"
+id="btnCobrar">
+
+Cobrar Venta
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================================
+     INVENTARIO
+===================================================== -->
+
+<section id="inventario"
+class="modulo">
+
+<div class="card">
+
+<h2>Nuevo Producto</h2>
+
+<input id="prodCodigo"
+placeholder="Código">
+
+<input id="prodNombre"
+placeholder="Nombre">
+
+<input
+id="prodPrecio"
+type="number"
+step="0.01"
+placeholder="Precio">
+
+<input
+id="prodStock"
+type="number"
+placeholder="Stock">
+
+<button
+class="btn"
+id="btnGuardarProducto">
+
+Guardar Producto
+
+</button>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h2>Inventario</h2>
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>Código</th>
+<th>Nombre</th>
+<th>Precio</th>
+<th>Stock</th>
+
+</tr>
+
+</thead>
+
+<tbody id="inventarioBody">
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- =====================================================
+     CIERRE
+===================================================== -->
+
+<section id="cierre"
+class="modulo">
+
+<div class="card">
+
+<h2>Cierre de Caja</h2>
+
+<h3>
+Ventas del Día:
+$<span id="totalDia">
+0.00
+</span>
+</h3>
+
+<br>
+
+<button
+class="btn btn-danger"
+id="btnCerrarTurno">
+
+Cerrar Turno
+
+</button>
+
+<hr style="margin:20px 0">
+
+<h3>Últimas transacciones</h3>
+
+<div id="historialVentas">
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+
+/* =====================================================
+   FOCA FELIZ ERP
+   BLOQUE 2
+   Estado principal de la aplicación
+===================================================== */
+
+try{
+
+/*
+=====================================================
+PERSISTENCIA LOCAL
+=====================================================
+
+Todo se guarda en localStorage para que
+al recargar la página no se pierdan datos.
+*/
+
+const STORAGE_PRODUCTOS = "foca_productos";
+const STORAGE_VENTAS = "foca_ventas";
+
+/*
+=====================================================
+PRODUCTOS DE EJEMPLO
+=====================================================
+*/
+
+const PRODUCTOS_INICIALES = [
+{
+    codigo:"750100000001",
+    nombre:"Coca Cola 600ml",
+    precio:0.75,
+    stock:20
+},
+{
+    codigo:"750100000002",
+    nombre:"Galletas Chocolate",
+    precio:1.25,
+    stock:12
+},
+{
+    codigo:"750100000003",
+    nombre:"Leche Entera",
+    precio:1.80,
+    stock:3
+},
+{
+    codigo:"750100000004",
+    nombre:"Arroz 1Kg",
+    precio:1.50,
+    stock:2
+}
+];
+
+/*
+=====================================================
+CARGAS SEGURAS
+=====================================================
+*/
+
+let productos =
+JSON.parse(
+localStorage.getItem(STORAGE_PRODUCTOS)
+) || PRODUCTOS_INICIALES;
+
+let ventas =
+JSON.parse(
+localStorage.getItem(STORAGE_VENTAS)
+) || [];
+
+let carrito = [];
+
+/*
+=====================================================
+HELPERS
+=====================================================
+*/
+
+function guardarProductos(){
+
+localStorage.setItem(
+STORAGE_PRODUCTOS,
+JSON.stringify(productos)
+);
+
+}
+
+function guardarVentas(){
+
+localStorage.setItem(
+STORAGE_VENTAS,
+JSON.stringify(ventas)
+);
+
+}
+
+function dinero(valor){
+
+return Number(valor || 0)
+.toFixed(2);
+
+}
+
+function buscarProducto(codigo){
+
+return productos.find(
+p => p.codigo === codigo
+);
+
+}
+
+/*
+=====================================================
+NAVEGACION ENTRE MODULOS
+=====================================================
+*/
+
+document
+.querySelectorAll(".tab")
+.forEach(btn => {
+
+btn.addEventListener("click",()=>{
+
+document
+.querySelectorAll(".tab")
+.forEach(b=>b.classList.remove("active"));
+
+btn.classList.add("active");
+
+document
+.querySelectorAll(".modulo")
+.forEach(m=>m.classList.remove("active"));
+
+document
+.getElementById(
+btn.dataset.target
+)
+.classList.add("active");
+
+});
+
+});
+
+/*
+=====================================================
+INVENTARIO
+=====================================================
+*/
+
+function renderInventario(){
+
+const body =
+document.getElementById(
+"inventarioBody"
+);
+
+body.innerHTML = "";
+
+productos.forEach(producto=>{
+
+const fila =
+document.createElement("tr");
+
+if(producto.stock < 5){
+
+fila.classList.add("stock-bajo");
+
+}
+
+fila.innerHTML = `
+
+<td>${producto.codigo}</td>
+<td>${producto.nombre}</td>
+<td>$${dinero(producto.precio)}</td>
+
+<td>
+${producto.stock}
+${producto.stock < 5 ?
+'<div class="alerta">⚠ Stock Bajo</div>'
+:
+''
+}
+</td>
+
+`;
+
+body.appendChild(fila);
+
+});
+
+}
+
+/*
+=====================================================
+AGREGAR PRODUCTOS
+=====================================================
+*/
+
+document
+.getElementById(
+"btnGuardarProducto"
+)
+.addEventListener("click",()=>{
+
+const codigo =
+document.getElementById(
+"prodCodigo"
+).value.trim();
+
+const nombre =
+document.getElementById(
+"prodNombre"
+).value.trim();
+
+const precio =
+parseFloat(
+document.getElementById(
+"prodPrecio"
+).value
+);
+
+const stock =
+parseInt(
+document.getElementById(
+"prodStock"
+).value
+);
+
+if(
+!codigo ||
+!nombre ||
+isNaN(precio) ||
+isNaN(stock)
+){
+alert("Complete todos los campos");
+return;
+}
+
+const existente =
+buscarProducto(codigo);
+
+if(existente){
+
+existente.nombre = nombre;
+existente.precio = precio;
+existente.stock = stock;
+
+}else{
+
+productos.push({
+codigo,
+nombre,
+precio,
+stock
+});
+
+}
+
+guardarProductos();
+renderInventario();
+
+document.getElementById(
+"prodCodigo"
+).value="";
+
+document.getElementById(
+"prodNombre"
+).value="";
+
+document.getElementById(
+"prodPrecio"
+).value="";
+
+document.getElementById(
+"prodStock"
+).value="";
+
+alert("Producto guardado");
+
+});
+
+/*
+=====================================================
+CARRITO
+=====================================================
+*/
+
+function agregarAlCarrito(codigo){
+
+const producto =
+buscarProducto(codigo);
+
+if(!producto){
+
+alert(
+"No existe un producto con ese código"
+);
+
+return;
+}
+
+const linea =
+carrito.find(
+item => item.codigo === codigo
+);
+
+if(linea){
+
+if(
+linea.cantidad + 1 >
+producto.stock
+){
+
+alert(
+"Stock insuficiente"
+);
+
+return;
+}
+
+linea.cantidad++;
+
+}else{
+
+if(producto.stock <= 0){
+
+alert(
+"Producto sin existencias"
+);
+
+return;
+
+}
+
+carrito.push({
+codigo:producto.codigo,
+nombre:producto.nombre,
+precio:producto.precio,
+cantidad:1
+});
+
+}
+
+renderCarrito();
+
+}
+
+/*
+=====================================================
+ELIMINAR ITEM
+=====================================================
+*/
+
+function eliminarItem(codigo){
+
+carrito =
+carrito.filter(
+item => item.codigo !== codigo
+);
+
+renderCarrito();
+
+}
+
+/*
+=====================================================
+RENDER DEL CARRITO
+=====================================================
+
+Este módulo muestra el ticket actual
+y recalcula automáticamente los totales.
+*/
+
+function renderCarrito(){
+
+const body =
+document.getElementById(
+"carritoBody"
+);
+
+body.innerHTML = "";
+
+carrito.forEach(item=>{
+
+const fila =
+document.createElement("tr");
+
+fila.innerHTML = `
+
+<td>
+${item.nombre}
+</td>
+
+<td>
+
+<button
+onclick="window.restarCantidad('${item.codigo}')">
+-
+</button>
+
+${item.cantidad}
+
+<button
+onclick="window.sumarCantidad('${item.codigo}')">
++
+</button>
+
+</td>
+
+<td>
+$${dinero(item.precio * item.cantidad)}
+</td>
+
+<td>
+
+<button
+onclick="window.eliminarItem('${item.codigo}')">
+
+🗑
+
+</button>
+
+</td>
+
+`;
+
+body.appendChild(fila);
+
+});
+
+actualizarSubtotal();
+
+}
+
+/*
+=====================================================
+AUMENTAR CANTIDAD
+=====================================================
+*/
+
+function sumarCantidad(codigo){
+
+const item =
+carrito.find(
+x=>x.codigo === codigo
+);
+
+const producto =
+buscarProducto(codigo);
+
+if(!item || !producto) return;
+
+if(item.cantidad >= producto.stock){
+
+alert(
+"No hay más stock disponible"
+);
+
+return;
+}
+
+item.cantidad++;
+
+renderCarrito();
+
+}
+
+/*
+=====================================================
+DISMINUIR CANTIDAD
+=====================================================
+*/
+
+function restarCantidad(codigo){
+
+const item =
+carrito.find(
+x=>x.codigo === codigo
+);
+
+if(!item) return;
+
+item.cantidad--;
+
+if(item.cantidad <= 0){
+
+eliminarItem(codigo);
+
+return;
+
+}
+
+renderCarrito();
+
+}
+
+/*
+=====================================================
+EXPOSICIÓN GLOBAL
+Necesaria porque los botones se crean dinámicamente.
+=====================================================
+*/
+
+window.sumarCantidad =
+sumarCantidad;
+
+window.restarCantidad =
+restarCantidad;
+
+window.eliminarItem =
+eliminarItem;
+
+/*
+=====================================================
+SUBTOTAL
+=====================================================
+*/
+
+function calcularSubtotal(){
+
+return carrito.reduce(
+(ac,item)=>
+ac + (item.precio * item.cantidad),
+0
+);
+
+}
+
+function actualizarSubtotal(){
+
+const subtotal =
+calcularSubtotal();
+
+document.getElementById(
+"subtotal"
+).textContent =
+dinero(subtotal);
+
+actualizarCambio();
+
+}
+
+/*
+=====================================================
+MÉTODO DE PAGO
+=====================================================
+*/
+
+const metodoPago =
+document.getElementById(
+"metodoPago"
+);
+
+const bloqueEfectivo =
+document.getElementById(
+"bloqueEfectivo"
+);
+
+metodoPago.addEventListener(
+"change",
+()=>{
+
+if(
+metodoPago.value === "Efectivo"
+){
+
+bloqueEfectivo.style.display =
+"block";
+
+}else{
+
+bloqueEfectivo.style.display =
+"none";
+
+}
+
+}
+);
+
+/*
+=====================================================
+CAMBIO AUTOMÁTICO
+=====================================================
+*/
+
+const campoRecibido =
+document.getElementById(
+"montoRecibido"
+);
+
+campoRecibido.addEventListener(
+"input",
+actualizarCambio
+);
+
+function actualizarCambio(){
+
+if(
+metodoPago.value !== "Efectivo"
+){
+
+document.getElementById(
+"cambio"
+).textContent = "0.00";
+
+return;
+
+}
+
+const subtotal =
+calcularSubtotal();
+
+const recibido =
+parseFloat(
+campoRecibido.value || 0
+);
+
+const cambio =
+recibido - subtotal;
+
+document.getElementById(
+"cambio"
+).textContent =
+dinero(
+Math.max(0,cambio)
+);
+
+}
+
+/*
+=====================================================
+HISTORIAL DE VENTAS
+=====================================================
+*/
+
+function renderHistorial(){
+
+const contenedor =
+document.getElementById(
+"historialVentas"
+);
+
+contenedor.innerHTML = "";
+
+const recientes =
+ventas
+.slice()
+.reverse()
+.slice(0,20);
+
+if(recientes.length === 0){
+
+contenedor.innerHTML =
+"<p>No hay ventas registradas.</p>";
+
+return;
+
+}
+
+recientes.forEach(v=>{
+
+const div =
+document.createElement("div");
+
+div.className =
+"historial-item";
+
+div.innerHTML = `
+
+<strong>${v.id}</strong><br>
+
+Fecha:
+${new Date(v.fecha)
+.toLocaleString()}
+
+<br>
+
+Método:
+${v.metodo}
+
+<br>
+
+Total:
+<strong>$${dinero(v.total)}</strong>
+
+`;
+
+contenedor.appendChild(div);
+
+});
+
+actualizarTotalDia();
+
+}
+
+/*
+=====================================================
+TOTAL DEL DÍA
+=====================================================
+*/
+
+function actualizarTotalDia(){
+
+const total = ventas.reduce(
+(ac,venta)=>
+ac + venta.total,
+0
+);
+
+document.getElementById(
+"totalDia"
+).textContent =
+dinero(total);
+
+}
+
+/*
+=====================================================
+ESCÁNER DE CÓDIGOS DE BARRAS
+HTML5-QRCode
+=====================================================
+
+Este módulo permite:
+
+- Activar cámara
+- Escanear códigos
+- Agregar productos al carrito
+- Detener cámara
+- Validar HTTPS
+*/
+
+let scanner = null;
+let camaraActiva = false;
+
+/*
+=====================================================
+VERIFICAR ENTORNO
+=====================================================
+*/
+
+function puedeUsarCamara(){
+
+const hostValido =
+location.hostname === "localhost" ||
+location.hostname === "127.0.0.1";
+
+if(
+window.isSecureContext ||
+hostValido
+){
+return true;
+}
+
+alert(
+"La cámara requiere HTTPS o localhost."
+);
+
+return false;
+
+}
+
+/*
+=====================================================
+ACTIVAR CÁMARA
+=====================================================
+*/
+
+async function iniciarCamara(){
+
+try{
+
+if(camaraActiva){
+return;
+}
+
+if(!puedeUsarCamara()){
+return;
+}
+
+scanner =
+new Html5Qrcode("reader");
+
+await scanner.start(
+
+{
+facingMode:"environment"
+},
+
+{
+fps:10,
+qrbox:{
+width:250,
+height:120
+}
+},
+
+(codigoDetectado)=>{
+
+codigoDetectado =
+codigoDetectado.trim();
+
+agregarAlCarrito(
+codigoDetectado
+);
+
+},
+
+(error)=>{
+
+/*
+Errores de lectura ignorados.
+Son normales mientras busca.
+*/
+
+}
+
+);
+
+camaraActiva = true;
+
+console.log(
+"Cámara iniciada"
+);
+
+}catch(error){
+
+console.error(error);
+
+alert(
+"No fue posible acceder a la cámara."
+);
+
+}
+
+}
+
+/*
+=====================================================
+DETENER CÁMARA
+=====================================================
+*/
+
+async function detenerCamara(){
+
+try{
+
+if(
+!scanner ||
+!camaraActiva
+){
+return;
+}
+
+await scanner.stop();
+
+await scanner.clear();
+
+camaraActiva = false;
+
+console.log(
+"Cámara detenida"
+);
+
+}catch(error){
+
+console.error(error);
+
+}
+
+}
+
+/*
+=====================================================
+BOTONES CÁMARA
+=====================================================
+*/
+
+document
+.getElementById(
+"btnIniciarCamara"
+)
+.addEventListener(
+"click",
+iniciarCamara
+);
+
+document
+.getElementById(
+"btnDetenerCamara"
+)
+.addEventListener(
+"click",
+detenerCamara
+);
+
+/*
+=====================================================
+ENTRADA MANUAL
+=====================================================
+
+Permite probar sin cámara
+y compatible con lectores USB.
+*/
+
+function agregarCodigoManual(){
+
+const input =
+document.getElementById(
+"codigoManual"
+);
+
+const codigo =
+input.value.trim();
+
+if(!codigo){
+
+alert(
+"Ingrese un código"
+);
+
+return;
+
+}
+
+agregarAlCarrito(codigo);
+
+input.value = "";
+
+input.focus();
+
+}
+
+document
+.getElementById(
+"btnAgregarManual"
+)
+.addEventListener(
+"click",
+agregarCodigoManual
+);
+
+/*
+=====================================================
+LECTORES USB
+=====================================================
+
+La mayoría de lectores USB
+escriben el código y envían Enter.
+*/
+
+document
+.getElementById(
+"codigoManual"
+)
+.addEventListener(
+"keydown",
+(e)=>{
+
+if(
+e.key === "Enter"
+){
+
+e.preventDefault();
+
+agregarCodigoManual();
+
+}
+
+}
+);
+
+/*
+=====================================================
+ATAJO GLOBAL
+=====================================================
+*/
+
+let bufferScanner = "";
+let ultimoTiempo = 0;
+
+document.addEventListener(
+"keydown",
+(event)=>{
+
+const activo =
+document.activeElement;
+
+if(
+activo &&
+(
+activo.tagName === "INPUT" ||
+activo.tagName === "TEXTAREA"
+)
+){
+return;
+}
+
+const ahora = Date.now();
+
+if(
+ahora - ultimoTiempo > 100
+){
+bufferScanner = "";
+}
+
+ultimoTiempo = ahora;
+
+if(event.key === "Enter"){
+
+if(bufferScanner.length >= 6){
+
+agregarAlCarrito(
+bufferScanner
+);
+
+}
+
+bufferScanner = "";
+
+return;
+
+}
+
+if(event.key.length === 1){
+
+bufferScanner += event.key;
+
+}
+
+}
+);
+
+/*
+=====================================================
+DETENER CÁMARA AL SALIR
+=====================================================
+*/
+
+window.addEventListener(
+"beforeunload",
+()=>{
+
+if(camaraActiva){
+
+detenerCamara();
+
+}
+
+}
+);
+
+/*
+=====================================================
+VISIBILIDAD DE LA PESTAÑA
+=====================================================
+
+Reduce problemas en móviles.
+*/
+
+document.addEventListener(
+"visibilitychange",
+()=>{
+
+if(
+document.hidden &&
+camaraActiva
+){
+
+detenerCamara();
+
+}
+
+}
+);
+
+
+/*
+=====================================================
+CONFIRMAR VENTA
+=====================================================
+
+Al cobrar:
+
+1. Valida datos
+2. Descuenta stock
+3. Guarda historial
+4. Limpia carrito
+5. Actualiza pantallas
+*/
+
+document
+.getElementById(
+"btnCobrar"
+)
+.addEventListener(
+"click",
+cobrarVenta
+);
+
+function cobrarVenta(){
+
+if(carrito.length === 0){
+
+alert(
+"No hay productos en el carrito."
+);
+
+return;
+
+}
+
+const subtotal =
+calcularSubtotal();
+
+const metodo =
+document.getElementById(
+"metodoPago"
+).value;
+
+/*
+=====================================================
+VALIDACIÓN EFECTIVO
+=====================================================
+*/
+
+if(metodo === "Efectivo"){
+
+const recibido =
+parseFloat(
+document.getElementById(
+"montoRecibido"
+).value || 0
+);
+
+if(recibido < subtotal){
+
+alert(
+"El monto recibido es insuficiente."
+);
+
+return;
+
+}
+
+}
+
+/*
+=====================================================
+VALIDAR STOCK ANTES DE VENDER
+=====================================================
+*/
+
+for(const item of carrito){
+
+const producto =
+buscarProducto(item.codigo);
+
+if(!producto){
+
+alert(
+`Producto no encontrado: ${item.nombre}`
+);
+
+return;
+
+}
+
+if(item.cantidad > producto.stock){
+
+alert(
+`Stock insuficiente para ${item.nombre}`
+);
+
+return;
+
+}
+
+}
+
+/*
+=====================================================
+DESCONTAR INVENTARIO
+=====================================================
+*/
+
+carrito.forEach(item=>{
+
+const producto =
+buscarProducto(item.codigo);
+
+producto.stock -= item.cantidad;
+
+});
+
+/*
+=====================================================
+CREAR TRANSACCIÓN
+=====================================================
+*/
+
+const venta = {
+
+id:
+"V-" +
+Date.now(),
+
+fecha:
+new Date().toISOString(),
+
+metodo,
+
+total:
+subtotal,
+
+items:
+JSON.parse(
+JSON.stringify(carrito)
+)
+
+};
+
+ventas.push(venta);
+
+/*
+=====================================================
+GUARDAR
+=====================================================
+*/
+
+guardarVentas();
+guardarProductos();
+
+/*
+=====================================================
+LIMPIAR CARRITO
+=====================================================
+*/
+
+carrito = [];
+
+document.getElementById(
+"montoRecibido"
+).value = "";
+
+renderCarrito();
+renderInventario();
+renderHistorial();
+
+alert(
+"✅ Venta registrada correctamente"
+);
+
+}
+
+/*
+=====================================================
+CIERRE DE TURNO
+=====================================================
+
+Borra únicamente ventas.
+NO elimina productos.
+*/
+
+document
+.getElementById(
+"btnCerrarTurno"
+)
+.addEventListener(
+"click",
+cerrarTurno
+);
+
+function cerrarTurno(){
+
+if(ventas.length === 0){
+
+alert(
+"No existen ventas para cerrar."
+);
+
+return;
+
+}
+
+const total =
+ventas.reduce(
+(ac,v)=>ac+v.total,
+0
+);
+
+const confirmar =
+window.confirm(
+
+`Ventas del turno: ${ventas.length}
+
+Total vendido:
+$${dinero(total)}
+
+¿Cerrar turno?`
+
+);
+
+if(!confirmar){
+return;
+}
+
+/*
+=====================================================
+BORRAR VENTAS
+=====================================================
+*/
+
+ventas = [];
+
+guardarVentas();
+
+renderHistorial();
+
+alert(
+"✅ Turno cerrado correctamente"
+);
+
+}
+
+/*
+=====================================================
+CARGA INICIAL
+=====================================================
+*/
+
+renderInventario();
+renderCarrito();
+renderHistorial();
+
+document.getElementById(
+"metodoPago"
+).dispatchEvent(
+new Event("change")
+);
+
+console.log(
+"FOCA FELIZ ERP INICIADO"
+);
+
+}catch(error){
+
+/*
+=====================================================
+PROTECCIÓN CONTRA PANTALLA BLANCA
+=====================================================
+*/
+
+console.error(
+"Error de inicialización:",
+error
+);
+
+document.body.innerHTML = `
+
+<div style="
+padding:30px;
+font-family:Arial;
+">
+
+<h1>
+⚠ Error de Inicialización
+</h1>
+
+<p>
+Se produjo un error al cargar
+el sistema.
+</p>
+
+<pre style="
+background:#f4f4f4;
+padding:15px;
+overflow:auto;
+">
+
+${error}
+
+</pre>
+
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
