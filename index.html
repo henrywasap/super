@@ -1,1 +1,1963 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mini Super el Ahorro ERP MVP</title><script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=pG22BHMCm_WOB8e7avuQlWsRIz0v5VHm7KxWT_w6J7yLIZbdQfTlCGHBbSj162VqncbhubnPKpakuQKMdhaicbnUE5K9_hilLMhHPlBA1ksto9K1sI3qPjmlGt-oULXCCsu-yg8bVsYvd3MlSJyryuoHazwqGkTweDU6rzRR0kKV8ZOp83ANAC19XFONfys-BX_ioq2fH9FhsdSbZu8AyHRFv81tKFEPMJYuBvzPSNm6CIPoWjb3VlkrI58uNcVL8mbOhRZcXd-g4LzOnOci_DgqNCN7QCX1iuwTFjvMTA8" charset="UTF-8"></script><script src="https://unpkg.com/html5-qrcode"></script><style>:root{--r1:#D37897;--r2:#E09FB3;--r3:#F9DEE5;--v1:#799F76;--v2:#457359}body{font-family:Arial,sans-serif;margin:0;background:#fafafa}.top{background:linear-gradient(90deg,var(--r1),var(--v2));color:#fff;padding:16px}.tabs button{margin:4px;padding:10px;border-radius:12px;border:0}.sec{padding:16px}.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 8px #0002;margin-bottom:12px}.bajo{background:#ffd6d6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:768px){.grid{grid-template-columns:1fr}}</style></head><body><div class="top"><h1>Mini Super el Ahorro</h1><p>ERP MVP POS + Inventario + Cierre</p></div><div class="sec"><div class="card"><h2>Ventas POS</h2><input id="codigo" placeholder="Código"><button onclick="agregarManual()">Agregar</button><button onclick="iniciarCamara()">Cámara</button><input type=file id="img" accept="image/*"><div id="reader"></div><table id="carrito"></table><p>Subtotal: $<span id="sub">0</span></p><select id="metodo"><option>Efectivo</option><option>Tarjeta</option></select><input id="recibido" placeholder="Monto recibido"><p>Cambio: <span id="cambio">0</span></p><button onclick="cobrar()">Cobrar</button></div><div class="card"><h2>Inventario</h2><button onclick="agregarProducto()">Nuevo producto</button><table id="inv"></table></div><div class="card"><h2>Cierre de Caja</h2><button onclick="cierre()">Cierre de turno</button><div id="cierre"></div></div></div><script>const demo=[{codigo:'1001',nombre:'Coca Cola',marca:'Coca Cola',precio:1,stock:20,tipo:'EAN'},{codigo:'1002',nombre:'Galletas',marca:'Pozuelo',precio:0.5,stock:3,tipo:'EAN'}];let productos=JSON.parse(localStorage.getItem('ms_productos')||'null')||demo;let ventas=JSON.parse(localStorage.getItem('ms_ventas')||'[]');let carrito=[];function save(){localStorage.setItem('ms_productos',JSON.stringify(productos));localStorage.setItem('ms_ventas',JSON.stringify(ventas));render()}function render(){let h='<tr><th>Cod</th><th>Producto</th><th>Stock</th></tr>';productos.forEach(p=>h+=`<tr class='${p.stock<5?'bajo':''}'><td>${p.codigo}</td><td>${p.nombre}</td><td>${p.stock}</td></tr>`);inv.innerHTML=h;let c='<tr><th>Prod</th><th>Cant</th><th>Total</th></tr>';let s=0;carrito.forEach(i=>{s+=i.cantidad*i.precio;c+=`<tr><td>${i.nombre}</td><td>${i.cantidad}</td><td>${(i.cantidad*i.precio).toFixed(2)}</td></tr>`});carrito.innerHTML=c;sub.textContent=s.toFixed(2)}function agregarCodigo(code){let p=productos.find(x=>x.codigo===code);if(!p)return alert('No existe');if(p.stock<=0)return alert('Sin stock');let i=carrito.find(x=>x.codigo===code);if(i)i.cantidad++;else carrito.push({...p,cantidad:1});try{new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEA').play()}catch(e){}render()}function agregarManual(){agregarCodigo(codigo.value)}function cobrar(){let total=parseFloat(sub.textContent);carrito.forEach(i=>{let p=productos.find(x=>x.codigo===i.codigo);p.stock-=i.cantidad});ventas.push({fecha:new Date().toISOString(),total,items:carrito});carrito=[];save();alert('Venta realizada')}function cierre(){let t=ventas.reduce((a,b)=>a+b.total,0);document.getElementById('cierre').innerHTML='Total vendido: $'+t.toFixed(2)+'<br>Transacciones: '+ventas.length}function agregarProducto(){let c=prompt('Código');let n=prompt('Nombre');let pr=prompt('Precio');let st=prompt('Stock');productos.push({codigo:c,nombre:n,precio:+pr,stock:+st,marca:'',tipo:'SKU'});save()}function iniciarCamara(){if(window.Html5Qrcode){const q=new Html5Qrcode('reader');q.start({facingMode:'environment'},{fps:10,qrbox:250},txt=>{agregarCodigo(txt);q.stop();},()=>{});}}document.getElementById('recibido').oninput=()=>{cambio.textContent=(parseFloat(recibido.value||0)-parseFloat(sub.textContent||0)).toFixed(2)};render();</script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>
+
+Mini Super el Ahorro ERP
+
+</title>
+
+<style>
+
+/* =====================================
+PALETA OFICIAL
+===================================== */
+
+:root{
+
+--rosa-intenso:#D37897;
+--rosa-medio:#E09FB3;
+--rosa-pastel:#F9DEE5;
+
+--verde-menta:#799F76;
+--verde-pino:#457359;
+
+--gris:#666;
+--fondo:#f7f7f7;
+
+}
+
+/* =====================================
+RESET
+===================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:
+Arial,
+Helvetica,
+sans-serif;
+
+background:
+var(--fondo);
+
+}
+
+/* =====================================
+HEADER
+===================================== */
+
+header{
+
+background:white;
+
+padding:15px 25px;
+
+display:flex;
+
+justify-content:
+space-between;
+
+align-items:center;
+
+box-shadow:
+0 2px 10px rgba(0,0,0,.08);
+
+}
+
+.logo{
+
+font-size:26px;
+
+font-weight:bold;
+
+color:
+var(--verde-pino);
+
+}
+
+/* =====================================
+MENU
+===================================== */
+
+.menu{
+
+display:flex;
+
+gap:10px;
+
+flex-wrap:wrap;
+
+}
+
+.menu button{
+
+background:
+var(--rosa-intenso);
+
+color:white;
+
+border:none;
+
+padding:10px 15px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+.menu button:hover{
+
+background:
+var(--rosa-medio);
+
+}
+
+/* =====================================
+CONTENEDOR
+===================================== */
+
+main{
+
+padding:20px;
+
+max-width:1400px;
+
+margin:auto;
+
+}
+
+/* =====================================
+VISTAS
+===================================== */
+
+.vista{
+
+display:none;
+
+}
+
+.vista.activa{
+
+display:block;
+
+}
+
+/* =====================================
+CARD
+===================================== */
+
+.card{
+
+background:white;
+
+padding:20px;
+
+border-radius:18px;
+
+box-shadow:
+0 2px 12px
+rgba(0,0,0,.08);
+
+margin-bottom:20px;
+
+}
+
+/* =====================================
+TABLAS
+===================================== */
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+}
+
+table th{
+
+background:
+var(--rosa-pastel);
+
+padding:12px;
+
+text-align:left;
+
+}
+
+table td{
+
+padding:10px;
+
+border-bottom:
+1px solid #ddd;
+
+}
+
+/* =====================================
+STOCK BAJO
+===================================== */
+
+.stock-bajo{
+
+background:#ffe0e0;
+
+color:#b40000;
+
+font-weight:bold;
+
+}
+
+/* =====================================
+BOTONES
+===================================== */
+
+.btn{
+
+border:none;
+
+padding:10px 15px;
+
+cursor:pointer;
+
+border-radius:10px;
+
+font-weight:bold;
+
+}
+
+.btn-primary{
+
+background:
+var(--verde-pino);
+
+color:white;
+
+}
+
+.btn-danger{
+
+background:#d43c3c;
+
+color:white;
+
+}
+
+.btn-secondary{
+
+background:
+var(--rosa-medio);
+
+color:white;
+
+}
+
+/* =====================================
+INPUTS
+===================================== */
+
+.input{
+
+width:100%;
+
+padding:10px;
+
+border:
+1px solid #ddd;
+
+border-radius:10px;
+
+}
+
+footer{
+
+padding:20px;
+
+text-align:center;
+
+color:#666;
+
+}
+
+/* =====================================
+FORMULARIOS
+===================================== */
+
+.grid-form{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:10px;
+
+margin-bottom:20px;
+
+}
+
+.alerta-stock{
+
+background:#fff0f0;
+
+color:#b40000;
+
+padding:4px 8px;
+
+border-radius:6px;
+
+font-size:12px;
+
+font-weight:bold;
+
+display:inline-block;
+
+margin-top:4px;
+
+}
+
+.acciones{
+
+display:flex;
+
+gap:5px;
+
+flex-wrap:wrap;
+
+}
+
+.acciones button{
+
+font-size:12px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+Mini Super el Ahorro
+
+</div>
+
+<nav class="menu">
+
+<button onclick="mostrarVista('ventas')">
+
+POS
+
+</button>
+
+<button onclick="mostrarVista('inventario')">
+
+Inventario
+
+</button>
+
+<button onclick="mostrarVista('cierre')">
+
+Cierre
+
+</button>
+
+</nav>
+
+</header>
+
+<main>
+
+<!-- ===================================
+POS
+=================================== -->
+
+<section
+id="ventas"
+class="vista activa">
+
+<div class="card">
+
+<h2>Punto de Venta</h2>
+
+<br>
+
+<div
+style="
+display:grid;
+grid-template-columns:
+1fr 1fr;
+gap:20px;
+">
+
+<div>
+
+
+<h3>
+
+Escáner Cámara
+
+</h3>
+
+<br>
+
+<div id="reader"></div>
+
+<br>
+
+<button
+class="btn btn-primary"
+onclick="iniciarScanner()">
+
+Activar Cámara
+
+</button>
+
+<button
+class="btn btn-danger"
+onclick="detenerScanner()">
+
+Detener Cámara
+
+</button>
+
+<br><br>
+
+<input
+type="file"
+id="imagenCodigo"
+accept="image/*">
+
+<h3>
+Escaneo Manual
+</h3>
+
+<br>
+
+<input
+id="codigoVenta"
+class="input"
+placeholder="Código de barras">
+
+<br><br>
+
+<button
+class="btn btn-primary"
+onclick="agregarPorCodigo()">
+
+Agregar Producto
+
+</button>
+
+</div>
+
+<div>
+
+<h3>
+
+Método de Pago
+
+</h3>
+
+<br>
+
+<select
+id="metodoPago"
+class="input">
+
+<option>
+
+Efectivo
+
+</option>
+
+<option>
+
+Tarjeta
+
+</option>
+
+</select>
+
+<br><br>
+
+<input
+id="montoRecibido"
+class="input"
+type="number"
+step="0.01"
+placeholder="Monto recibido">
+
+<br><br>
+
+<strong>
+
+Cambio:
+<span id="cambioVenta">
+
+$0.00
+
+</span>
+
+</strong>
+
+</div>
+
+</div>
+
+<br>
+
+<h3>
+
+Carrito
+
+</h3>
+
+<br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Código</th>
+<th>Producto</th>
+<th>Cantidad</th>
+<th>Precio</th>
+<th>Total</th>
+<th></th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaCarrito">
+
+</tbody>
+
+</table>
+
+<br>
+
+<h2>
+
+Total:
+<span id="totalVenta">
+
+$0.00
+
+</span>
+
+</h2>
+
+<br>
+
+<button
+class="btn btn-primary"
+onclick="finalizarVenta()">
+
+Finalizar Venta
+
+</button>
+
+</div>
+
+</section>
+<!-- ===================================
+INVENTARIO
+=================================== -->
+
+<section
+id="inventario"
+class="vista">
+
+<div class="card">
+
+<h2>
+
+Inventario
+
+</h2>
+
+<br>
+
+<div class="grid-form">
+
+<input
+id="codigoProducto"
+class="input"
+placeholder="Código">
+
+<input
+id="nombreProducto"
+class="input"
+placeholder="Producto">
+
+<input
+id="marcaProducto"
+class="input"
+placeholder="Marca">
+
+<input
+id="precioProducto"
+type="number"
+step="0.01"
+class="input"
+placeholder="Precio">
+
+<input
+id="stockProducto"
+type="number"
+class="input"
+placeholder="Stock">
+
+<button
+class="btn btn-primary"
+onclick="guardarProducto()">
+
+Guardar Producto
+
+</button>
+
+</div>
+
+<br>
+
+<input
+type="file"
+id="excelFile"
+accept=".xlsx,.xls">
+
+<button
+class="btn btn-secondary"
+onclick="exportarProductos()">
+
+Exportar JSON
+
+</button>
+
+<br><br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Código</th>
+<th>Producto</th>
+<th>Marca</th>
+<th>Precio</th>
+<th>Stock</th>
+<th>Acciones</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaInventario">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- ===================================
+CIERRE
+=================================== -->
+
+<section
+id="cierre"
+class="vista">
+
+<div class="card">
+
+<h2>
+
+Cierre de Caja
+
+</h2>
+
+<br>
+
+<div id="dashboardCierre">
+
+</div>
+
+<br>
+
+<h3>
+
+Historial de Ventas
+
+</h3>
+
+<br>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Fecha</th>
+<th>Total</th>
+<th>Pago</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaVentas">
+
+</tbody>
+
+</table>
+
+<br>
+
+<button
+class="btn btn-danger"
+onclick="cerrarTurno()">
+
+Cerrar Turno
+
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+Mini Super el Ahorro ERP
+
+</footer>
+
+<script>
+
+/* =====================================
+NAVEGACIÓN
+===================================== */
+
+function mostrarVista(id){
+
+document
+.querySelectorAll(".vista")
+.forEach(v=>{
+
+v.classList.remove(
+"activa"
+);
+
+});
+
+document
+.getElementById(id)
+.classList.add(
+"activa"
+);
+
+}
+
+/* =====================================
+BASE DE DATOS LOCAL
+===================================== */
+
+let productos = [];
+
+let carrito = [];
+
+let scanner = null;
+
+let scannerActivo = false;
+let ventas = JSON.parse(
+localStorage.getItem(
+"msa_ventas"
+) || "[]"
+);
+
+/* =====================================
+PRODUCTOS DEMO
+===================================== */
+
+const PRODUCTOS_DEMO = [
+
+{
+codigo:"750100000001",
+nombre:"Coca Cola 600ml",
+marca:"Coca Cola",
+precio:1.25,
+stock:25
+},
+
+{
+codigo:"750100000002",
+nombre:"Pan Blanco",
+marca:"Bimbo",
+precio:0.80,
+stock:3
+},
+
+{
+codigo:"750100000003",
+nombre:"Leche Entera",
+marca:"Sula",
+precio:1.50,
+stock:15
+}
+
+];
+
+/* =====================================
+INICIO
+===================================== */
+
+function iniciarSistema(){
+
+const guardados =
+localStorage.getItem(
+"msa_productos"
+);
+
+if(guardados){
+
+productos =
+JSON.parse(
+guardados
+);
+
+}else{
+
+productos =
+PRODUCTOS_DEMO;
+
+guardarStorage();
+
+}
+
+renderInventario();
+
+}
+
+/* =====================================
+STORAGE
+===================================== */
+
+function guardarStorage(){
+
+localStorage.setItem(
+
+"msa_productos",
+
+JSON.stringify(
+productos
+)
+
+);
+
+}
+
+/* =====================================
+GUARDAR PRODUCTO
+===================================== */
+
+function guardarProducto(){
+
+const codigo =
+document
+.getElementById(
+"codigoProducto"
+)
+.value
+.trim();
+
+const nombre =
+document
+.getElementById(
+"nombreProducto"
+)
+.value
+.trim();
+
+const marca =
+document
+.getElementById(
+"marcaProducto"
+)
+.value
+.trim();
+
+const precio =
+Number(
+document
+.getElementById(
+"precioProducto"
+)
+.value
+);
+
+const stock =
+Number(
+document
+.getElementById(
+"stockProducto"
+)
+.value
+);
+
+if(
+!codigo ||
+!nombre
+){
+
+alert(
+"Completa los campos"
+);
+
+return;
+
+}
+
+productos.push({
+
+codigo,
+nombre,
+marca,
+precio,
+stock
+
+});
+
+guardarStorage();
+
+renderInventario();
+
+limpiarFormulario();
+
+}
+
+/* =====================================
+LIMPIAR
+===================================== */
+
+function limpiarFormulario(){
+
+document
+.getElementById(
+"codigoProducto"
+)
+.value="";
+
+document
+.getElementById(
+"nombreProducto"
+)
+.value="";
+
+document
+.getElementById(
+"marcaProducto"
+)
+.value="";
+
+document
+.getElementById(
+"precioProducto"
+)
+.value="";
+
+document
+.getElementById(
+"stockProducto"
+)
+.value="";
+
+}
+
+/* =====================================
+ELIMINAR
+===================================== */
+
+function eliminarProducto(codigo){
+
+if(
+!confirm(
+"¿Eliminar producto?"
+)
+){
+return;
+}
+
+productos =
+productos.filter(
+
+p=>p.codigo!==codigo
+
+);
+
+guardarStorage();
+
+renderInventario();
+
+}
+
+/* =====================================
+RENDER
+===================================== */
+
+function renderInventario(){
+
+const tabla =
+document
+.getElementById(
+"tablaInventario"
+);
+
+if(!tabla){
+
+return;
+
+}
+
+tabla.innerHTML="";
+
+productos.forEach(p=>{
+
+const fila =
+document.createElement(
+"tr"
+);
+
+if(
+p.stock < 5
+){
+
+fila.classList.add(
+"stock-bajo"
+);
+
+}
+
+fila.innerHTML = `
+
+<td>${p.codigo}</td>
+
+<td>${p.nombre}</td>
+
+<td>${p.marca}</td>
+
+<td>$${Number(
+p.precio
+).toFixed(2)}
+</td>
+
+<td>
+
+${p.stock}
+
+${
+p.stock < 5
+?
+'<div class="alerta-stock">Stock Bajo</div>'
+:
+''
+}
+
+</td>
+<td>
+
+<button
+class="btn btn-secondary"
+onclick="
+descargarCodigo(
+'${p.codigo}'
+)
+">
+
+PNG
+
+</button>
+
+</td>
+
+<td>
+
+<div class="acciones">
+
+<button
+class="btn btn-danger"
+onclick="eliminarProducto('${p.codigo}')">
+
+Eliminar
+
+</button>
+
+</div>
+
+</td>
+
+`;
+
+tabla.appendChild(
+fila
+);
+
+});
+
+}
+
+
+/* =====================================
+POS
+===================================== */
+
+function agregarPorCodigo(){
+
+const codigo =
+document
+.getElementById(
+"codigoVenta"
+)
+.value
+.trim();
+
+if(!codigo){
+
+return;
+
+}
+
+const producto =
+productos.find(
+p=>p.codigo===codigo
+);
+
+if(!producto){
+
+alert(
+"Producto no encontrado"
+);
+
+return;
+
+}
+
+if(
+producto.stock <= 0
+){
+
+alert(
+"Producto sin stock"
+);
+
+return;
+
+}
+
+const existe =
+carrito.find(
+p=>p.codigo===codigo
+);
+
+if(existe){
+
+if(
+existe.cantidad >=
+producto.stock
+){
+
+alert(
+"No hay más stock"
+);
+
+return;
+
+}
+
+existe.cantidad++;
+
+}else{
+
+carrito.push({
+
+codigo:
+producto.codigo,
+
+nombre:
+producto.nombre,
+
+precio:
+producto.precio,
+
+cantidad:1
+
+});
+
+}
+
+document
+.getElementById(
+"codigoVenta"
+)
+.value="";
+
+renderCarrito();
+
+}
+
+function renderCarrito(){
+
+const tabla =
+document
+.getElementById(
+"tablaCarrito"
+);
+
+tabla.innerHTML="";
+
+let total = 0;
+
+carrito.forEach(item=>{
+
+const subtotal =
+item.precio *
+item.cantidad;
+
+total += subtotal;
+
+const tr =
+document.createElement(
+"tr"
+);
+
+tr.innerHTML = `
+
+<td>${item.codigo}</td>
+
+<td>${item.nombre}</td>
+
+<td>
+
+<input
+type="number"
+min="1"
+value="${item.cantidad}"
+onchange="
+cambiarCantidad(
+'${item.codigo}',
+this.value
+)
+">
+
+</td>
+
+<td>
+
+$${item.precio.toFixed(2)}
+
+</td>
+
+<td>
+
+$${subtotal.toFixed(2)}
+
+</td>
+
+<td>
+
+<button
+class="btn btn-danger"
+onclick="
+eliminarDelCarrito(
+'${item.codigo}'
+)
+">
+
+X
+
+</button>
+
+</td>
+
+`;
+
+tabla.appendChild(tr);
+
+});
+
+document
+.getElementById(
+"totalVenta"
+)
+.textContent =
+"$"+total.toFixed(2);
+
+calcularCambio();
+
+}
+
+function eliminarDelCarrito(codigo){
+
+carrito =
+carrito.filter(
+p=>p.codigo!==codigo
+);
+
+renderCarrito();
+
+}
+
+function cambiarCantidad(
+codigo,
+cantidad
+){
+
+const producto =
+productos.find(
+p=>p.codigo===codigo
+);
+
+const item =
+carrito.find(
+p=>p.codigo===codigo
+);
+
+cantidad =
+Number(cantidad);
+
+if(
+cantidad < 1
+){
+
+cantidad = 1;
+
+}
+
+if(
+cantidad >
+producto.stock
+){
+
+cantidad =
+producto.stock;
+
+}
+
+item.cantidad =
+cantidad;
+
+renderCarrito();
+
+}
+
+function calcularCambio(){
+
+const total =
+carrito.reduce(
+
+(sum,item)=>
+
+sum +
+(item.precio*item.cantidad),
+
+0
+
+);
+
+const recibido =
+Number(
+
+document
+.getElementById(
+"montoRecibido"
+)
+?.value || 0
+
+);
+
+const cambio =
+Math.max(
+0,
+recibido-total
+);
+
+const lbl =
+document.getElementById(
+"cambioVenta"
+);
+
+if(lbl){
+
+lbl.textContent =
+"$"+
+cambio.toFixed(2);
+
+}
+
+}
+
+function finalizarVenta(){
+
+if(
+carrito.length===0
+){
+
+alert(
+"No hay productos"
+);
+
+return;
+
+}
+
+const total =
+carrito.reduce(
+
+(sum,item)=>
+
+sum +
+(item.precio*item.cantidad),
+
+0
+
+);
+
+carrito.forEach(item=>{
+
+const producto =
+productos.find(
+p=>p.codigo===item.codigo
+);
+
+producto.stock -=
+item.cantidad;
+
+});
+
+ventas.push({
+
+fecha:
+new Date()
+.toISOString(),
+
+total,
+
+items:
+JSON.parse(
+JSON.stringify(
+carrito
+)
+),
+
+metodo:
+
+document
+.getElementById(
+"metodoPago"
+)
+.value
+
+});
+
+localStorage.setItem(
+
+"msa_ventas",
+
+JSON.stringify(
+ventas
+)
+
+);
+
+renderCierre();
+
+guardarStorage();
+
+carrito=[];
+
+renderCarrito();
+
+renderInventario();
+
+alert(
+"Venta completada"
+);
+
+}
+
+/* =====================================
+SCANNER HTML5-QRCODE
+===================================== */
+
+async function iniciarScanner(){
+
+try{
+
+if(scannerActivo){
+
+return;
+
+}
+
+scanner =
+new Html5Qrcode(
+"reader"
+);
+
+await scanner.start(
+
+{
+facingMode:"environment"
+},
+
+{
+fps:10,
+qrbox:250
+},
+
+codigoEscaneado
+
+);
+
+scannerActivo = true;
+
+}
+catch(error){
+
+console.error(error);
+
+alert(
+"La cámara requiere HTTPS o localhost"
+);
+
+}
+
+}
+
+async function detenerScanner(){
+
+try{
+
+if(
+!scanner ||
+!scannerActivo
+){
+
+return;
+
+}
+
+await scanner.stop();
+
+scannerActivo=false;
+
+}
+catch(error){
+
+console.error(error);
+
+}
+
+}
+
+function codigoEscaneado(codigo){
+
+agregarProductoEscaneado(
+codigo
+);
+
+}
+
+
+document.addEventListener(
+"change",
+async e=>{
+
+if(
+e.target.id !==
+"imagenCodigo"
+){
+
+return;
+
+}
+
+try{
+
+const file =
+e.target.files[0];
+
+if(!file){
+
+return;
+
+}
+
+if(!scanner){
+
+scanner =
+new Html5Qrcode(
+"reader"
+);
+
+}
+
+const resultado =
+await scanner.scanFile(
+file,
+true
+);
+
+agregarProductoEscaneado(
+resultado
+);
+
+}
+catch(error){
+
+console.error(error);
+
+alert(
+"No se detectó código"
+);
+
+}
+
+});
+
+function agregarProductoEscaneado(codigo){
+
+document
+.getElementById(
+"codigoVenta"
+)
+.value =
+codigo;
+
+agregarPorCodigo();
+
+beep();
+
+}
+
+function beep(){
+
+try{
+
+const ctx =
+new(
+window.AudioContext ||
+window.webkitAudioContext
+)();
+
+const osc =
+ctx.createOscillator();
+
+osc.frequency.value =
+1000;
+
+osc.connect(
+ctx.destination
+);
+
+osc.start();
+
+setTimeout(()=>{
+
+osc.stop();
+
+},120);
+
+}
+catch(e){}
+
+}
+
+
+document.addEventListener(
+"change",
+function(e){
+
+if(
+e.target.id !==
+"excelFile"
+){
+
+return;
+
+}
+
+const archivo =
+e.target.files[0];
+
+if(!archivo){
+
+return;
+
+}
+
+const reader =
+new FileReader();
+
+reader.onload =
+function(ev){
+
+const workbook =
+XLSX.read(
+ev.target.result,
+{
+type:'binary'
+}
+);
+
+const hoja =
+workbook.Sheets[
+workbook.SheetNames[0]
+];
+
+const datos =
+XLSX.utils.sheet_to_json(
+hoja
+);
+
+datos.forEach(p=>{
+
+productos.push({
+
+codigo:
+String(p.codigo),
+
+nombre:
+p.nombre,
+
+marca:
+p.marca || "",
+
+precio:
+Number(
+p.precio || 0
+),
+
+stock:
+Number(
+p.stock || 0
+)
+
+});
+
+});
+
+guardarStorage();
+
+renderInventario();
+
+};
+
+reader.readAsBinaryString(
+archivo
+);
+
+});
+
+function exportarProductos(){
+
+const data =
+JSON.stringify(
+productos,
+null,
+2
+);
+
+const blob =
+new Blob(
+[data],
+{
+type:"application/json"
+}
+);
+
+const link =
+document.createElement(
+"a"
+);
+
+link.href =
+URL.createObjectURL(
+blob
+);
+
+link.download =
+"productos.json";
+
+link.click();
+
+}
+
+function descargarCodigo(codigo){
+
+const canvas =
+document.createElement(
+"canvas"
+);
+
+JsBarcode(
+canvas,
+codigo,
+{
+format:"CODE128"
+}
+);
+
+const link =
+document.createElement(
+"a"
+);
+
+link.href =
+canvas.toDataURL();
+
+link.download =
+codigo+".png";
+
+link.click();
+
+}
+
+function renderCierre(){
+
+const tabla =
+document.getElementById(
+"tablaVentas"
+);
+
+if(!tabla){
+
+return;
+}
+
+tabla.innerHTML="";
+
+let total = 0;
+
+ventas.forEach(v=>{
+
+total += Number(
+v.total
+);
+
+const tr =
+document.createElement(
+"tr"
+);
+
+tr.innerHTML =
+
+`
+<td>${v.fecha}</td>
+<td>$${v.total.toFixed(2)}</td>
+<td>${v.metodo}</td>
+`;
+
+tabla.appendChild(
+tr
+);
+
+});
+
+document
+.getElementById(
+"dashboardCierre"
+)
+.innerHTML =
+
+`
+<h3>
+Ventas:
+${ventas.length}
+</h3>
+
+<h3>
+Total:
+$${total.toFixed(2)}
+</h3>
+`;
+
+}
+
+function cerrarTurno(){
+
+if(
+!confirm(
+"¿Cerrar turno?"
+)
+){
+
+return;
+
+}
+
+ventas=[];
+
+localStorage.setItem(
+
+"msa_ventas",
+
+JSON.stringify([])
+
+);
+
+renderCierre();
+
+alert(
+"Turno reiniciado"
+);
+
+}
+
+iniciarSistema();
+
+renderCierre();
+
+console.log(
+"Parte 2 cargada correctamente"
+);
+
+</script>
+
+</body>
+</html>
