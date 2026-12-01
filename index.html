@@ -356,6 +356,126 @@ font-size:12px;
 
 }
 
+/* =====================================
+MÓVIL
+===================================== */
+
+@media (max-width:768px){
+
+table{
+font-size:12px;
+}
+
+main{
+padding:10px;
+}
+
+.card{
+padding:12px;
+}
+
+.logo{
+font-size:18px;
+}
+
+.menu{
+
+display:flex;
+
+gap:10px;
+
+flex-wrap:wrap;
+
+width:100%;
+
+}
+
+.menu button{
+
+flex:1;
+
+min-width:100px;
+
+}
+
+header{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.grid-form{
+grid-template-columns:1fr;
+}
+
+input,
+select,
+button{
+width:100%;
+}
+
+}
+
+.table-responsive{
+
+overflow-x:auto;
+
+width:100%;
+
+-webkit-overflow-scrolling:touch;
+
+}
+
+
+#reader{
+
+width:100%;
+
+max-width:100%;
+
+overflow:hidden;
+
+}
+
+
+.pos-grid{
+
+display:grid;
+
+grid-template-columns:
+1fr 1fr;
+
+gap:20px;
+
+}
+
+@media(max-width:768px){
+
+.pos-grid{
+
+grid-template-columns:
+1fr;
+
+}
+
+}
+
+.btn{
+
+min-height:48px;
+
+font-size:15px;
+
+}
+
+.input{
+
+min-height:48px;
+
+font-size:16px;
+
+}
+
 </style>
 
 </head>
@@ -411,12 +531,7 @@ class="vista activa">
 <br>
 
 <div
-style="
-display:grid;
-grid-template-columns:
-1fr 1fr;
-gap:20px;
-">
+class="pos-grid">
 
 <div>
 
@@ -542,7 +657,7 @@ Carrito
 </h3>
 
 <br>
-
+<div class="table-responsive">
 <table>
 
 <thead>
@@ -565,6 +680,7 @@ Carrito
 </tbody>
 
 </table>
+</div>
 
 <br>
 
@@ -667,6 +783,7 @@ Exportar JSON
 
 <br><br>
 
+<div class="table-responsive">
 <table>
 
 <thead>
@@ -689,6 +806,7 @@ Exportar JSON
 </tbody>
 
 </table>
+</div>
 
 </div>
 
@@ -726,8 +844,8 @@ Historial de Ventas
 
 <br>
 
+<div class="table-responsive">
 <table>
-
 <thead>
 
 <tr>
@@ -745,6 +863,7 @@ Historial de Ventas
 </tbody>
 
 </table>
+</div>
 
 <br>
 
