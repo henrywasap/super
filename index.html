@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mini Super Buen amigo | Sistema POS</title>
+  <title>Mini Super Buen amigo | POS Cloud</title>
 
   <!-- Librerías funcionales originales -->
   <script src="https://unpkg.com/html5-qrcode"></script>
@@ -42,14 +42,12 @@
 
       --sombra-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
       --sombra-md: 0 4px 16px -2px rgba(15, 23, 42, 0.07);
+      --sombra-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.14);
       --radio-lg: 16px;
       --radio-md: 10px;
       --transicion: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* =====================================
-       RESET Y BASE
-       ===================================== */
     * {
       margin: 0;
       padding: 0;
@@ -67,8 +65,108 @@
     }
 
     /* =====================================
-       HEADER & NAVEGACIÓN
+       PANTALLA DE LOGIN
        ===================================== */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--verde-suave) 0%, var(--fondo) 50%, var(--rosa-suave) 100%);
+    }
+
+    .login-card {
+      background: var(--superficie);
+      width: 100%;
+      max-width: 430px;
+      padding: 36px 32px;
+      border-radius: 22px;
+      box-shadow: var(--sombra-lg);
+      border: 1px solid var(--borde);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .login-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--verde-pino), var(--verde-menta));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(69, 115, 89, 0.28);
+    }
+
+    .login-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--verde-pino);
+      letter-spacing: -0.02em;
+    }
+
+    .login-subtitle {
+      font-size: 13px;
+      color: var(--texto-secundario);
+      margin-top: 4px;
+    }
+
+    .login-field {
+      margin-bottom: 16px;
+    }
+
+    .login-error {
+      background: var(--peligro-suave);
+      color: var(--peligro);
+      border: 1px solid #FECACA;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .api-config-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--borde);
+    }
+
+    .api-toggle {
+      background: none;
+      border: none;
+      color: var(--texto-secundario);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .api-toggle:hover {
+      color: var(--verde-pino);
+    }
+
+    /* =====================================
+       APP SHELL & HEADER
+       ===================================== */
+    #appContainer {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
     header {
       background: var(--superficie);
       border-bottom: 1px solid var(--borde);
@@ -80,6 +178,8 @@
       top: 0;
       z-index: 100;
       box-shadow: var(--sombra-sm);
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -114,8 +214,8 @@
     }
 
     .logo-sub {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--rosa-intenso);
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -155,6 +255,44 @@
       background: var(--rosa-intenso);
       color: white;
       box-shadow: 0 2px 8px rgba(211, 120, 151, 0.35);
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--verde-suave);
+      color: var(--verde-pino);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(69, 115, 89, 0.18);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      color: #059669;
+      border: 1px solid #A7F3D0;
+    }
+
+    .sync-badge.offline {
+      background: #FFFBEB;
+      color: #B45309;
+      border-color: #FDE68A;
     }
 
     /* =====================================
@@ -224,6 +362,8 @@
       margin-bottom: 18px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--borde);
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .card-title {
@@ -342,7 +482,12 @@
       white-space: nowrap;
     }
 
-    .btn:active {
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -352,7 +497,7 @@
       box-shadow: 0 2px 6px rgba(69, 115, 89, 0.25);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--verde-pino-hover);
     }
 
@@ -362,7 +507,7 @@
       box-shadow: 0 2px 6px rgba(211, 120, 151, 0.25);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: var(--rosa-intenso-hover);
     }
 
@@ -371,9 +516,19 @@
       color: var(--rosa-intenso);
     }
 
-    .btn-soft:hover {
+    .btn-soft:hover:not(:disabled) {
       background: var(--rosa-medio);
       color: white;
+    }
+
+    .btn-outline {
+      background: var(--superficie);
+      color: var(--texto-principal);
+      border: 1px solid var(--borde);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--fondo);
     }
 
     .btn-danger {
@@ -382,13 +537,13 @@
       border: 1px solid #FECACA;
     }
 
-    .btn-danger:hover {
+    .btn-danger:hover:not(:disabled) {
       background: var(--peligro);
       color: white;
     }
 
     .btn-sm {
-      height: 34px;
+      height: 36px;
       padding: 0 12px;
       font-size: 12px;
       border-radius: 8px;
@@ -525,6 +680,11 @@
     .badge-cat {
       background: var(--verde-suave);
       color: var(--verde-pino);
+    }
+
+    .badge-user {
+      background: var(--rosa-pastel);
+      color: var(--rosa-intenso);
     }
 
     .badge-low {
@@ -685,6 +845,9 @@
         padding: 10px 8px;
         font-size: 13px;
       }
+      .user-bar {
+        justify-content: space-between;
+      }
       main {
         padding: 16px;
       }
@@ -703,398 +866,639 @@
 
 <body>
 
-  <header>
-    <div class="brand">
-      <div class="brand-icon">
-        <i data-lucide="store"></i>
+  <!-- ===================================
+       PANTALLA DE LOGIN
+       =================================== -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-icon">
+          <i data-lucide="store" width="30" height="30"></i>
+        </div>
+        <h1 class="login-title">Mini Super Buen amigo</h1>
+        <p class="login-subtitle">Inicia sesión para operar el Punto de Venta</p>
       </div>
-      <div class="logo-text">
-        <div class="logo">Mini Super Buen amigo</div>
-        <span class="logo-sub">Punto de Venta & Control</span>
+
+      <div id="loginError" class="login-error">
+        <i data-lucide="alert-circle" width="16" height="16"></i>
+        <span id="loginErrorText">Usuario o contraseña incorrectos</span>
+      </div>
+
+      <form onsubmit="iniciarSesion(event)">
+        <div class="login-field">
+          <label class="field-label" for="loginUser">Usuario</label>
+          <input id="loginUser" class="input" type="text" placeholder="Ej. admin o cajero1" required autocomplete="username">
+        </div>
+
+        <div class="login-field">
+          <label class="field-label" for="loginPass">Contraseña</label>
+          <input id="loginPass" class="input" type="password" placeholder="••••" required autocomplete="current-password">
+        </div>
+
+        <button id="btnLogin" type="submit" class="btn btn-primary" style="width: 100%; height: 48px; font-size: 15px;">
+          <i data-lucide="log-in" width="18" height="18"></i>
+          Ingresar al Sistema
+        </button>
+      </form>
+
+      <div class="api-config-box">
+        <button type="button" class="api-toggle" onclick="toggleConfigApi()">
+          <i data-lucide="settings" width="14" height="14"></i>
+          Configurar URL de Google Apps Script
+        </button>
+        <div id="apiConfigPanel" style="display:none; margin-top:10px;">
+          <label class="field-label" for="scriptUrlInput">URL Web App (Google Sheets)</label>
+          <div style="display:flex; gap:6px;">
+            <input id="scriptUrlInput" class="input" style="height:38px; font-size:12px;" placeholder="https://script.google.com/macros/s/.../exec">
+            <button type="button" class="btn btn-soft btn-sm" onclick="guardarUrlScript()">Guardar</button>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
-    <nav class="menu">
-      <button id="nav-ventas" class="nav-activo" onclick="mostrarVista('ventas')">
-        <i data-lucide="shopping-cart" width="18" height="18"></i>
-        POS
-      </button>
-      <button id="nav-inventario" onclick="mostrarVista('inventario')">
-        <i data-lucide="package" width="18" height="18"></i>
-        Inventario
-      </button>
-      <button id="nav-cierre" onclick="mostrarVista('cierre')">
-        <i data-lucide="bar-chart-3" width="18" height="18"></i>
-        Cierre
-      </button>
-    </nav>
-  </header>
-
-  <main>
-
-    <!-- ===================================
-         VISTA 1: PUNTO DE VENTA (POS)
-         =================================== -->
-    <section id="ventas" class="vista activa">
-      <div class="page-header">
-        <h1 class="page-title">
-          <i data-lucide="scan-barcode"></i>
-          Punto de Venta
-        </h1>
+  <!-- ===================================
+       APLICACIÓN PRINCIPAL
+       =================================== -->
+  <div id="appContainer">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">
+          <i data-lucide="store"></i>
+        </div>
+        <div class="logo-text">
+          <div class="logo">Mini Super Buen amigo</div>
+          <span class="logo-sub">Conectado a Google Sheets</span>
+        </div>
       </div>
 
-      <div class="pos-layout">
-        <!-- Columna Izquierda: Escáner y Carrito -->
-        <div>
-          <div class="card">
+      <nav class="menu">
+        <button id="nav-ventas" class="nav-activo" onclick="mostrarVista('ventas')">
+          <i data-lucide="shopping-cart" width="18" height="18"></i>
+          POS
+        </button>
+        <button id="nav-inventario" onclick="mostrarVista('inventario')">
+          <i data-lucide="package" width="18" height="18"></i>
+          Inventario
+        </button>
+        <button id="nav-cierre" onclick="mostrarVista('cierre')">
+          <i data-lucide="bar-chart-3" width="18" height="18"></i>
+          Cierre
+        </button>
+      </nav>
+
+      <div class="user-bar">
+        <span id="syncStatus" class="sync-badge">
+          <i data-lucide="cloud-check" width="14" height="14"></i>
+          Google Sheet
+        </span>
+        <div class="user-pill">
+          <i data-lucide="user-check" width="15" height="15"></i>
+          <span id="usuarioActivoLabel">Usuario</span>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="sincronizarDesdeSheets()" title="Sincronizar con Google Sheets">
+          <i data-lucide="refresh-cw" width="14" height="14"></i>
+        </button>
+        <button class="btn btn-danger btn-sm" onclick="cerrarSesion()">
+          <i data-lucide="log-out" width="14" height="14"></i>
+          Salir
+        </button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ===================================
+           VISTA 1: PUNTO DE VENTA (POS)
+           =================================== -->
+      <section id="ventas" class="vista activa">
+        <div class="page-header">
+          <h1 class="page-title">
+            <i data-lucide="scan-barcode"></i>
+            Punto de Venta
+          </h1>
+        </div>
+
+        <div class="pos-layout">
+          <!-- Columna Izquierda: Escáner y Carrito -->
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">
+                  <i data-lucide="camera" width="18" height="18"></i>
+                  Lectura de Productos
+                </h2>
+              </div>
+
+              <div class="scanner-box">
+                <div id="reader"></div>
+                <div class="scanner-controls">
+                  <button class="btn btn-primary" onclick="iniciarScanner()">
+                    <i data-lucide="video" width="16" height="16"></i>
+                    Activar Cámara
+                  </button>
+                  <button class="btn btn-danger" onclick="detenerScanner()">
+                    <i data-lucide="video-off" width="16" height="16"></i>
+                    Detener Cámara
+                  </button>
+                </div>
+
+                <div class="file-upload-wrapper">
+                  <i data-lucide="image" width="18" height="18" style="color: var(--rosa-intenso); flex-shrink:0;"></i>
+                  <input type="file" id="imagenCodigo" accept="image/*" title="Escanear código desde imagen">
+                </div>
+              </div>
+
+              <label class="field-label" for="codigoVenta">Escaneo o Ingreso Manual</label>
+              <div class="input-group">
+                <input id="codigoVenta" class="input" placeholder="Ingresa o escanea el código de barras..." onkeydown="if(event.key==='Enter') agregarPorCodigo()">
+                <button class="btn btn-primary" onclick="agregarPorCodigo()">
+                  <i data-lucide="plus" width="18" height="18"></i>
+                  Agregar
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">
+                  <i data-lucide="shopping-bag" width="18" height="18"></i>
+                  Carrito de Compra
+                </h2>
+              </div>
+
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Código</th>
+                      <th>Producto</th>
+                      <th>Categoría</th>
+                      <th>Cantidad</th>
+                      <th>Precio</th>
+                      <th>Total</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaCarrito"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Resumen de Cobro -->
+          <div class="card checkout-panel">
             <div class="card-header">
               <h2 class="card-title">
-                <i data-lucide="camera" width="18" height="18"></i>
-                Lectura de Productos
+                <i data-lucide="wallet" width="18" height="18"></i>
+                Resumen de Cobro
               </h2>
             </div>
 
-            <div class="scanner-box">
-              <div id="reader"></div>
-              <div class="scanner-controls">
-                <button class="btn btn-primary" onclick="iniciarScanner()">
-                  <i data-lucide="video" width="16" height="16"></i>
-                  Activar Cámara
-                </button>
-                <button class="btn btn-danger" onclick="detenerScanner()">
-                  <i data-lucide="video-off" width="16" height="16"></i>
-                  Detener Cámara
-                </button>
-              </div>
-
-              <div class="file-upload-wrapper">
-                <i data-lucide="image" width="18" height="18" style="color: var(--rosa-intenso); flex-shrink:0;"></i>
-                <input type="file" id="imagenCodigo" accept="image/*" title="Escanear código desde imagen">
-              </div>
+            <div class="total-display">
+              <span class="label">Total a Pagar</span>
+              <span class="amount" id="totalVenta">$0.00</span>
             </div>
 
-            <label class="field-label" for="codigoVenta">Escaneo o Ingreso Manual</label>
-            <div class="input-group">
-              <input id="codigoVenta" class="input" placeholder="Ingresa o escanea el código de barras..." onkeydown="if(event.key==='Enter') agregarPorCodigo()">
-              <button class="btn btn-primary" onclick="agregarPorCodigo()">
-                <i data-lucide="plus" width="18" height="18"></i>
-                Agregar
-              </button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <h2 class="card-title">
-                <i data-lucide="shopping-bag" width="18" height="18"></i>
-                Carrito de Compra
-              </h2>
+            <div style="margin-bottom: 14px;">
+              <label class="field-label" for="metodoPago">Método de Pago</label>
+              <select id="metodoPago" class="input">
+                <option value="Efectivo">Efectivo</option>
+                <option value="Tarjeta">Tarjeta</option>
+              </select>
             </div>
 
-            <div class="table-responsive">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Código</th>
-                    <th>Producto</th>
-                    <th>Categoría</th>
-                    <th>Cantidad</th>
-                    <th>Precio</th>
-                    <th>Total</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody id="tablaCarrito"></tbody>
-              </table>
+            <div>
+              <label class="field-label" for="montoRecibido">Monto Recibido ($)</label>
+              <input id="montoRecibido" class="input" type="number" step="0.01" placeholder="0.00" oninput="calcularCambio()">
             </div>
-          </div>
-        </div>
 
-        <!-- Columna Derecha: Resumen de Cobro -->
-        <div class="card checkout-panel">
-          <div class="card-header">
-            <h2 class="card-title">
-              <i data-lucide="wallet" width="18" height="18"></i>
-              Resumen de Cobro
-            </h2>
-          </div>
+            <div class="cambio-box">
+              <span style="font-weight: 600; color: var(--texto-secundario);">Cambio a devolver:</span>
+              <strong id="cambioVenta">$0.00</strong>
+            </div>
 
-          <div class="total-display">
-            <span class="label">Total a Pagar</span>
-            <span class="amount" id="totalVenta">$0.00</span>
-          </div>
-
-          <div style="margin-bottom: 14px;">
-            <label class="field-label" for="metodoPago">Método de Pago</label>
-            <select id="metodoPago" class="input">
-              <option value="Efectivo">Efectivo</option>
-              <option value="Tarjeta">Tarjeta</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="field-label" for="montoRecibido">Monto Recibido ($)</label>
-            <input id="montoRecibido" class="input" type="number" step="0.01" placeholder="0.00" oninput="calcularCambio()">
-          </div>
-
-          <div class="cambio-box">
-            <span style="font-weight: 600; color: var(--texto-secundario);">Cambio a devolver:</span>
-            <strong id="cambioVenta">$0.00</strong>
-          </div>
-
-          <button class="btn btn-primary btn-checkout" onclick="finalizarVenta()">
-            <i data-lucide="check-circle-2" width="20" height="20"></i>
-            Finalizar Venta
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================
-         VISTA 2: INVENTARIO
-         =================================== -->
-    <section id="inventario" class="vista">
-      <div class="page-header">
-        <h1 class="page-title">
-          <i data-lucide="boxes"></i>
-          Gestión de Inventario
-        </h1>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">
-            <i data-lucide="plus-circle" width="18" height="18"></i>
-            Registrar Nuevo Producto
-          </h2>
-        </div>
-
-        <div class="grid-form">
-          <div>
-            <label class="field-label">Código de Barras</label>
-            <input id="codigoProducto" class="input" placeholder="Ej. 750100000004">
-          </div>
-          <div>
-            <label class="field-label">Nombre del Producto</label>
-            <input id="nombreProducto" class="input" placeholder="Ej. Jugo de Naranja">
-          </div>
-          <div>
-            <label class="field-label">Marca</label>
-            <input id="marcaProducto" class="input" placeholder="Ej. Del Valle">
-          </div>
-          <div>
-            <label class="field-label">Categoría</label>
-            <input id="categoriaProducto" class="input" placeholder="Ej. Bebidas">
-          </div>
-          <div>
-            <label class="field-label">Precio ($)</label>
-            <input id="precioProducto" type="number" step="0.01" class="input" placeholder="0.00">
-          </div>
-          <div>
-            <label class="field-label">Stock Inicial</label>
-            <input id="stockProducto" type="number" class="input" placeholder="0">
-          </div>
-          <div>
-            <button class="btn btn-primary" style="width: 100%;" onclick="guardarProducto()">
-              <i data-lucide="save" width="16" height="16"></i>
-              Guardar Producto
+            <button id="btnFinalizarVenta" class="btn btn-primary btn-checkout" onclick="finalizarVenta()">
+              <i data-lucide="check-circle-2" width="20" height="20"></i>
+              Finalizar y Guardar en Sheet
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <div class="toolbar-inventario">
-          <div class="excel-box">
-            <i data-lucide="file-spreadsheet" width="20" height="20"></i>
-            <span>Importar Excel:</span>
-            <input type="file" id="excelFile" accept=".xlsx,.xls">
+      <!-- ===================================
+           VISTA 2: INVENTARIO (HOJA PRODUCTOS)
+           =================================== -->
+      <section id="inventario" class="vista">
+        <div class="page-header">
+          <h1 class="page-title">
+            <i data-lucide="boxes"></i>
+            Inventario (Hoja: Productos)
+          </h1>
+          <input id="buscarInventario" class="input" style="max-width: 300px;" placeholder="Buscar por código, nombre o categoría..." oninput="renderInventario()">
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i data-lucide="plus-circle" width="18" height="18"></i>
+              Registrar o Actualizar Producto en Google Sheets
+            </h2>
           </div>
 
-          <button class="btn btn-secondary" onclick="exportarProductos()">
-            <i data-lucide="download" width="16" height="16"></i>
-            Exportar JSON
-          </button>
+          <div class="grid-form">
+            <div>
+              <label class="field-label">Código de Barras</label>
+              <input id="codigoProducto" class="input" placeholder="Ej. 750100000189">
+            </div>
+            <div>
+              <label class="field-label">Nombre del Producto</label>
+              <input id="nombreProducto" class="input" placeholder="Ej. Jugo de Naranja">
+            </div>
+            <div>
+              <label class="field-label">Marca</label>
+              <input id="marcaProducto" class="input" placeholder="Ej. Del Valle">
+            </div>
+            <div>
+              <label class="field-label">Categoría</label>
+              <input id="categoriaProducto" class="input" placeholder="Ej. Bebidas">
+            </div>
+            <div>
+              <label class="field-label">Precio ($)</label>
+              <input id="precioProducto" type="number" step="0.01" class="input" placeholder="0.00">
+            </div>
+            <div>
+              <label class="field-label">Stock</label>
+              <input id="stockProducto" type="number" class="input" placeholder="0">
+            </div>
+            <div>
+              <button id="btnGuardarProducto" class="btn btn-primary" style="width: 100%;" onclick="guardarProducto()">
+                <i data-lucide="save" width="16" height="16"></i>
+                Guardar en Sheet
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Código</th>
-                <th>Producto</th>
-                <th>Marca</th>
-                <th>Categoría</th>
-                <th>Precio</th>
-                <th>Stock</th>
-                <th>Etiqueta</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="tablaInventario"></tbody>
-          </table>
+        <div class="card">
+          <div class="toolbar-inventario">
+            <div class="excel-box">
+              <i data-lucide="file-spreadsheet" width="20" height="20"></i>
+              <span>Importar Excel a Google Sheet:</span>
+              <input type="file" id="excelFile" accept=".xlsx,.xls">
+            </div>
+
+            <button class="btn btn-secondary" onclick="exportarProductos()">
+              <i data-lucide="download" width="16" height="16"></i>
+              Exportar JSON
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Producto</th>
+                  <th>Marca</th>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Etiqueta</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaInventario"></tbody>
+            </table>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===================================
-         VISTA 3: CIERRE DE CAJA
-         =================================== -->
-    <section id="cierre" class="vista">
-      <div class="page-header">
-        <h1 class="page-title">
-          <i data-lucide="calculator"></i>
-          Cierre de Caja
-        </h1>
-        <button class="btn btn-danger" onclick="cerrarTurno()">
-          <i data-lucide="lock" width="16" height="16"></i>
-          Cerrar Turno
-        </button>
-      </div>
-
-      <div id="dashboardCierre" class="kpi-grid"></div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">
-            <i data-lucide="receipt" width="18" height="18"></i>
-            Historial de Ventas del Turno
-          </h2>
+      <!-- ===================================
+           VISTA 3: CIERRE DE CAJA (HOJA VENTAS)
+           =================================== -->
+      <section id="cierre" class="vista">
+        <div class="page-header">
+          <h1 class="page-title">
+            <i data-lucide="calculator"></i>
+            Registro de Ventas y Cierre (Hoja: Ventas)
+          </h1>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <select id="filtroUsuarioVentas" class="input" style="width:auto; min-width:180px;" onchange="renderCierre()">
+              <option value="TODOS">Todos los usuarios</option>
+            </select>
+            <button class="btn btn-outline" onclick="sincronizarDesdeSheets()">
+              <i data-lucide="refresh-cw" width="16" height="16"></i>
+              Actualizar
+            </button>
+          </div>
         </div>
 
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Fecha y Hora</th>
-                <th>Total</th>
-                <th>Método de Pago</th>
-              </tr>
-            </thead>
-            <tbody id="tablaVentas"></tbody>
-          </table>
+        <div id="dashboardCierre" class="kpi-grid"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i data-lucide="receipt" width="18" height="18"></i>
+              Historial de Ventas Registradas
+            </h2>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Venta</th>
+                  <th>Fecha</th>
+                  <th>Hora</th>
+                  <th>Usuario</th>
+                  <th>Método</th>
+                  <th>Total</th>
+                  <th>Detalle Artículos</th>
+                </tr>
+              </thead>
+              <tbody id="tablaVentas"></tbody>
+            </table>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-  </main>
+    </main>
 
-  <footer>
-    Mini Super Buen amigo &bull; Sistema de Gestión Comercial
-  </footer>
+    <footer>
+      Mini Super Buen amigo &bull; Base de Datos sincronizada con Google Sheets
+    </footer>
+  </div>
 
   <script>
+    /* =====================================
+       CONFIGURACIÓN GOOGLE SHEETS
+       ===================================== */
+    const SHEET_ID = "1a7yEtTkqQIwLPi3DhpQLTVZrNeJ-_6sySsIrHO5U74I";
+    // Pega aquí tu URL de Google Apps Script publicada como Aplicación Web:
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjj3D1O3HCpup_EWzrznPRq1tovNIbj2zlIDZdgcRnZQHBvJPBlLSaAhT6DNlIoTUU/exec";
+
+    function getAppsScriptUrl() {
+      return localStorage.getItem("msa_apps_script_url") || DEFAULT_APPS_SCRIPT_URL;
+    }
+
+    function toggleConfigApi() {
+      const panel = document.getElementById("apiConfigPanel");
+      const input = document.getElementById("scriptUrlInput");
+      input.value = getAppsScriptUrl();
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+    }
+
+    function guardarUrlScript() {
+      const val = document.getElementById("scriptUrlInput").value.trim();
+      localStorage.setItem("msa_apps_script_url", val);
+      alert("URL de Google Apps Script guardada.");
+      cargarDatosIniciales();
+    }
+
+    /* =====================================
+       ESTADO GLOBAL DE LA APLICACIÓN
+       ===================================== */
+    let usuarios = [];
+    let productos = [];
+    let ventas = [];
+    let carrito = [];
+    let usuarioActual = null;
+    let scanner = null;
+    let scannerActivo = false;
+
+    // Usuarios de respaldo por si aún no se configura la URL de escritura
+    const USUARIOS_RESPALDO = [
+      { usuario: "admin", password: "1234", nombre: "Administrador", rol: "Admin" },
+      { usuario: "cajero1", password: "1234", nombre: "Cajero Turno 1", rol: "Cajero" }
+    ];
+
+    /* =====================================
+       LECTURA DESDE GOOGLE SHEETS (GVIZ + APPS SCRIPT)
+       ===================================== */
+    async function leerHojaPublicaGviz(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+      const res = await fetch(url);
+      const text = await res.text();
+      const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
+      const data = JSON.parse(jsonStr);
+
+      const cols = data.table.cols.map(c => (c.label || "").trim());
+      const rows = data.table.rows || [];
+
+      return rows.map(r => {
+        const obj = {};
+        cols.forEach((colName, idx) => {
+          if (!colName) return;
+          const cell = r.c[idx];
+          obj[colName] = cell ? (cell.f !== undefined && colName === "fecha" ? cell.f : (cell.v !== null ? cell.v : "")) : "";
+        });
+        return obj;
+      });
+    }
+
+    async function cargarDatosIniciales() {
+      const scriptUrl = getAppsScriptUrl();
+      const syncEl = document.getElementById("syncStatus");
+
+      try {
+        if (scriptUrl) {
+          const res = await fetch(`${scriptUrl}?action=syncAll`);
+          const data = await res.json();
+          if (data.ok) {
+            productos = normalizarProductos(data.productos);
+            usuarios = data.usuarios && data.usuarios.length ? data.usuarios : USUARIOS_RESPALDO;
+            ventas = data.ventas || [];
+            actualizarEstadoSync(true, "Conectado (Lectura/Escritura)");
+            guardarCacheLocal();
+            return;
+          }
+        }
+
+        // Lectura directa desde la Google Sheet compartida (hojas Productos, Usuarios, Ventas)
+        const [rawProd, rawUsers, rawVentas] = await Promise.all([
+          leerHojaPublicaGviz("Productos").catch(() => []),
+          leerHojaPublicaGviz("Usuarios").catch(() => []),
+          leerHojaPublicaGviz("Ventas").catch(() => [])
+        ]);
+
+        if (rawProd.length > 0) productos = normalizarProductos(rawProd);
+        usuarios = rawUsers.length > 0 ? rawUsers : USUARIOS_RESPALDO;
+        ventas = rawVentas;
+
+        guardarCacheLocal();
+        actualizarEstadoSync(Boolean(scriptUrl), scriptUrl ? "Conectado" : "Solo Lectura (Falta URL Script)");
+      } catch (err) {
+        console.error("Error sincronizando con Google Sheet:", err);
+        productos = JSON.parse(localStorage.getItem("msa_productos") || "[]");
+        usuarios = JSON.parse(localStorage.getItem("msa_usuarios") || JSON.stringify(USUARIOS_RESPALDO));
+        ventas = JSON.parse(localStorage.getItem("msa_ventas") || "[]");
+        actualizarEstadoSync(false, "Modo Caché Local");
+      }
+    }
+
+    function normalizarProductos(lista) {
+      return (lista || [])
+        .filter(p => p.codigo || p.Codigo)
+        .map(p => ({
+          codigo: String(p.codigo || p.Codigo || "").trim(),
+          nombre: String(p.nombre || p.Nombre || "").trim(),
+          marca: String(p.marca || p.Marca || "").trim(),
+          categoria: String(p.Categoria || p.categoria || p.Categoría || "General").trim(),
+          precio: Number(String(p.precio || p.Precio || 0).replace(/[^0-9.-]+/g, "")),
+          stock: Number(p.stock || p.Stock || 0)
+        }));
+    }
+
+    function guardarCacheLocal() {
+      localStorage.setItem("msa_productos", JSON.stringify(productos));
+      localStorage.setItem("msa_usuarios", JSON.stringify(usuarios));
+      localStorage.setItem("msa_ventas", JSON.stringify(ventas));
+    }
+
+    function actualizarEstadoSync(escrituraActiva, texto) {
+      const el = document.getElementById("syncStatus");
+      if (!el) return;
+      el.classList.toggle("offline", !escrituraActiva);
+      el.innerHTML = `<i data-lucide="${escrituraActiva ? 'cloud-check' : 'cloud'}" width="14" height="14"></i> ${texto}`;
+      lucide.createIcons();
+    }
+
+    async function enviarAppsScript(payload) {
+      const scriptUrl = getAppsScriptUrl();
+      if (!scriptUrl) {
+        alert("Aviso: Aún no has configurado la URL de Google Apps Script en el Login. Se guardará en caché local hasta que configures la URL.");
+        return { ok: false, localOnly: true };
+      }
+      const res = await fetch(scriptUrl, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    /* =====================================
+       PROCESO DE LOGIN Y SESIÓN
+       ===================================== */
+    async function iniciarSesion(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnLogin");
+      const errBox = document.getElementById("loginError");
+      const userVal = document.getElementById("loginUser").value.trim().toLowerCase();
+      const passVal = document.getElementById("loginPass").value.trim();
+
+      errBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Verificando en Google Sheet...";
+
+      if (usuarios.length === 0) {
+        await cargarDatosIniciales();
+      }
+
+      const encontrado = usuarios.find(u =>
+        String(u.usuario || "").trim().toLowerCase() === userVal &&
+        String(u.password || "").trim() === passVal
+      );
+
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="log-in" width="18" height="18"></i> Ingresar al Sistema';
+      lucide.createIcons();
+
+      if (!encontrado) {
+        errBox.style.display = "flex";
+        return;
+      }
+
+      usuarioActual = {
+        usuario: String(encontrado.usuario).trim(),
+        nombre: String(encontrado.nombre || encontrado.usuario).trim(),
+        rol: String(encontrado.rol || "Cajero").trim()
+      };
+
+      sessionStorage.setItem("msa_sesion_usuario", JSON.stringify(usuarioActual));
+      activarInterfazUsuario();
+    }
+
+    function activarInterfazUsuario() {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("appContainer").style.display = "flex";
+      document.getElementById("usuarioActivoLabel").textContent = `${usuarioActual.nombre} (${usuarioActual.usuario})`;
+
+      poblarFiltroUsuarios();
+      renderInventario();
+      renderCarrito();
+      renderCierre();
+      lucide.createIcons();
+    }
+
+    function cerrarSesion() {
+      if (!confirm("¿Deseas cerrar tu sesión actual?")) return;
+      detenerScanner();
+      usuarioActual = null;
+      sessionStorage.removeItem("msa_sesion_usuario");
+      document.getElementById("loginPass").value = "";
+      document.getElementById("appContainer").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+    }
+
+    async function sincronizarDesdeSheets() {
+      await cargarDatosIniciales();
+      poblarFiltroUsuarios();
+      renderInventario();
+      renderCierre();
+    }
+
     /* =====================================
        NAVEGACIÓN
        ===================================== */
     function mostrarVista(id) {
-      document.querySelectorAll(".vista").forEach(v => {
-        v.classList.remove("activa");
-      });
+      document.querySelectorAll(".vista").forEach(v => v.classList.remove("activa"));
       document.getElementById(id).classList.add("activa");
 
-      document.querySelectorAll(".menu button").forEach(b => {
-        b.classList.remove("nav-activo");
-      });
+      document.querySelectorAll(".menu button").forEach(b => b.classList.remove("nav-activo"));
       const btnActivo = document.getElementById("nav-" + id);
       if (btnActivo) btnActivo.classList.add("nav-activo");
     }
 
     /* =====================================
-       BASE DE DATOS LOCAL
+       INVENTARIO (HOJA: PRODUCTOS)
        ===================================== */
-    let productos = [];
-    let carrito = [];
-    let scanner = null;
-    let scannerActivo = false;
-    let ventas = JSON.parse(localStorage.getItem("msa_ventas") || "[]");
-
-    /* =====================================
-       PRODUCTOS DEMO
-       ===================================== */
-    const PRODUCTOS_DEMO = [
-      {
-        codigo: "750100000001",
-        nombre: "Coca Cola 600ml",
-        marca: "Coca Cola",
-        categoria: "Bebidas",
-        precio: 1.25,
-        stock: 25
-      },
-      {
-        codigo: "750100000002",
-        nombre: "Pan Blanco",
-        marca: "Bimbo",
-        categoria: "Panes",
-        precio: 0.80,
-        stock: 3
-      },
-      {
-        codigo: "750100000003",
-        nombre: "Leche Entera",
-        marca: "Sula",
-        categoria: "Bebidas",
-        precio: 1.50,
-        stock: 15
-      }
-    ];
-
-    /* =====================================
-       INICIO
-       ===================================== */
-    function iniciarSistema() {
-      const guardados = localStorage.getItem("msa_productos");
-      if (guardados) {
-        productos = JSON.parse(guardados);
-      } else {
-        productos = PRODUCTOS_DEMO;
-        guardarStorage();
-      }
-      renderInventario();
-      renderCarrito();
-      lucide.createIcons();
-    }
-
-    /* =====================================
-       STORAGE
-       ===================================== */
-    function guardarStorage() {
-      localStorage.setItem("msa_productos", JSON.stringify(productos));
-    }
-
-    /* =====================================
-       GUARDAR PRODUCTO
-       ===================================== */
-    function guardarProducto() {
+    async function guardarProducto() {
       const codigo = document.getElementById("codigoProducto").value.trim();
       const nombre = document.getElementById("nombreProducto").value.trim();
       const marca = document.getElementById("marcaProducto").value.trim();
-      const categoria = document.getElementById("categoriaProducto").value.trim();
-      const precio = Number(document.getElementById("precioProducto").value);
-      const stock = Number(document.getElementById("stockProducto").value);
+      const categoria = document.getElementById("categoriaProducto").value.trim() || "General";
+      const precio = Number(document.getElementById("precioProducto").value || 0);
+      const stock = Number(document.getElementById("stockProducto").value || 0);
 
       if (!codigo || !nombre) {
-        alert("Completa los campos");
+        alert("Completa al menos el código y el nombre del producto.");
         return;
       }
 
-      productos.push({
-        codigo,
-        nombre,
-        marca,
-        categoria,
-        precio,
-        stock
-      });
+      const btn = document.getElementById("btnGuardarProducto");
+      btn.disabled = true;
 
-      guardarStorage();
+      const prodObj = { codigo, nombre, marca, categoria, precio, stock };
+      const idx = productos.findIndex(p => p.codigo === codigo);
+      if (idx !== -1) {
+        productos[idx] = prodObj;
+      } else {
+        productos.push(prodObj);
+      }
+
+      guardarCacheLocal();
       renderInventario();
       limpiarFormulario();
+
+      await enviarAppsScript({
+        action: "guardarProducto",
+        producto: prodObj
+      });
+
+      btn.disabled = false;
     }
 
-    /* =====================================
-       LIMPIAR
-       ===================================== */
     function limpiarFormulario() {
       document.getElementById("codigoProducto").value = "";
       document.getElementById("nombreProducto").value = "";
@@ -1104,32 +1508,37 @@
       document.getElementById("stockProducto").value = "";
     }
 
-    /* =====================================
-       ELIMINAR
-       ===================================== */
-    function eliminarProducto(codigo) {
-      if (!confirm("¿Eliminar producto?")) {
-        return;
-      }
+    async function eliminarProducto(codigo) {
+      if (!confirm("¿Eliminar este producto de la hoja Productos?")) return;
+
       productos = productos.filter(p => p.codigo !== codigo);
-      guardarStorage();
+      guardarCacheLocal();
       renderInventario();
+
+      await enviarAppsScript({
+        action: "eliminarProducto",
+        codigo: codigo
+      });
     }
 
-    /* =====================================
-       RENDER INVENTARIO
-       ===================================== */
     function renderInventario() {
       const tabla = document.getElementById("tablaInventario");
       if (!tabla) return;
 
+      const filtro = (document.getElementById("buscarInventario")?.value || "").toLowerCase().trim();
       tabla.innerHTML = "";
 
-      productos.forEach(p => {
+      const filtrados = productos.filter(p =>
+        !filtro ||
+        p.codigo.toLowerCase().includes(filtro) ||
+        p.nombre.toLowerCase().includes(filtro) ||
+        p.marca.toLowerCase().includes(filtro) ||
+        p.categoria.toLowerCase().includes(filtro)
+      );
+
+      filtrados.forEach(p => {
         const fila = document.createElement("tr");
-        if (p.stock < 5) {
-          fila.classList.add("stock-bajo");
-        }
+        if (p.stock < 5) fila.classList.add("stock-bajo");
 
         fila.innerHTML = `
           <td><span class="code-pill">${p.codigo}</span></td>
@@ -1140,8 +1549,8 @@
           <td>
             <div style="display:flex; align-items:center; gap:8px;">
               <strong>${p.stock}</strong>
-              ${p.stock < 5 
-                ? '<span class="badge badge-low">Stock Bajo</span>' 
+              ${p.stock < 5
+                ? '<span class="badge badge-low">Stock Bajo</span>'
                 : '<span class="badge badge-ok">Óptimo</span>'}
             </div>
           </td>
@@ -1167,7 +1576,7 @@
     }
 
     /* =====================================
-       POS
+       POS Y REGISTRO DE VENTAS POR USUARIO
        ===================================== */
     function agregarPorCodigo() {
       const codigo = document.getElementById("codigoVenta").value.trim();
@@ -1187,7 +1596,7 @@
       const existe = carrito.find(p => p.codigo === codigo);
       if (existe) {
         if (existe.cantidad >= producto.stock) {
-          alert("No hay más stock");
+          alert("No hay más stock disponible");
           return;
         }
         existe.cantidad++;
@@ -1280,41 +1689,64 @@
       const cambio = Math.max(0, recibido - total);
 
       const lbl = document.getElementById("cambioVenta");
-      if (lbl) {
-        lbl.textContent = "$" + cambio.toFixed(2);
-      }
+      if (lbl) lbl.textContent = "$" + cambio.toFixed(2);
     }
 
-    function finalizarVenta() {
+    async function finalizarVenta() {
       if (carrito.length === 0) {
-        alert("No hay productos");
+        alert("No hay productos en el carrito");
         return;
       }
 
-      const total = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+      const btn = document.getElementById("btnFinalizarVenta");
+      btn.disabled = true;
+      btn.textContent = "Registrando en Google Sheet...";
 
+      const ahora = new Date();
+      const fechaStr = ahora.toLocaleDateString("es-SV", { year: "numeric", month: "2-digit", day: "2-digit" });
+      const horaStr = ahora.toLocaleTimeString("es-SV", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+      const idVenta = "V-" + ahora.getTime();
+      const total = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+      const metodo = document.getElementById("metodoPago").value;
+      const detalleTexto = carrito.map(i => `${i.cantidad}x ${i.nombre} ($${(i.precio * i.cantidad).toFixed(2)})`).join(" | ");
+
+      // Descontar stock localmente
       carrito.forEach(item => {
         const producto = productos.find(p => p.codigo === item.codigo);
-        producto.stock -= item.cantidad;
+        if (producto) producto.stock = Math.max(0, producto.stock - item.cantidad);
       });
 
-      ventas.push({
-        fecha: new Date().toISOString(),
-        total,
-        items: JSON.parse(JSON.stringify(carrito)),
-        metodo: document.getElementById("metodoPago").value
+      const registroVenta = {
+        id_venta: idVenta,
+        fecha: fechaStr,
+        hora: horaStr,
+        usuario: usuarioActual ? usuarioActual.usuario : "desconocido",
+        metodo_pago: metodo,
+        total: Number(total.toFixed(2)),
+        detalle_items: detalleTexto,
+        items: JSON.parse(JSON.stringify(carrito))
+      };
+
+      ventas.unshift(registroVenta);
+      guardarCacheLocal();
+
+      await enviarAppsScript({
+        action: "registrarVenta",
+        venta: registroVenta
       });
 
-      localStorage.setItem("msa_ventas", JSON.stringify(ventas));
-
-      renderCierre();
-      guardarStorage();
       carrito = [];
       document.getElementById("montoRecibido").value = "";
       renderCarrito();
       renderInventario();
+      poblarFiltroUsuarios();
+      renderCierre();
 
-      alert("Venta completada");
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="check-circle-2" width="20" height="20"></i> Finalizar y Guardar en Sheet';
+      lucide.createIcons();
+
+      alert(`Venta ${idVenta} registrada por ${registroVenta.usuario} (${fechaStr} ${horaStr})`);
     }
 
     /* =====================================
@@ -1355,14 +1787,12 @@
       try {
         const file = e.target.files[0];
         if (!file) return;
-        if (!scanner) {
-          scanner = new Html5Qrcode("reader");
-        }
+        if (!scanner) scanner = new Html5Qrcode("reader");
         const resultado = await scanner.scanFile(file, true);
         agregarProductoEscaneado(resultado);
       } catch (error) {
         console.error(error);
-        alert("No se detectó código");
+        alert("No se detectó código en la imagen");
       }
     });
 
@@ -1384,7 +1814,7 @@
     }
 
     /* =====================================
-       EXCEL & EXPORTACIÓN
+       IMPORTACIÓN EXCEL (CON CATEGORÍA CORREGIDA) & EXPORTACIÓN
        ===================================== */
     document.addEventListener("change", function(e) {
       if (e.target.id !== "excelFile") return;
@@ -1392,24 +1822,45 @@
       if (!archivo) return;
 
       const reader = new FileReader();
-      reader.onload = function(ev) {
-        const workbook = XLSX.read(ev.target.result, { type: 'binary' });
+      reader.onload = async function(ev) {
+        const workbook = XLSX.read(ev.target.result, { type: "binary" });
         const hoja = workbook.Sheets[workbook.SheetNames[0]];
         const datos = XLSX.utils.sheet_to_json(hoja);
+        const importados = [];
 
         datos.forEach(p => {
-          productos.push({
-            codigo: String(p.codigo),
-            nombre: p.nombre,
-            marca: p.marca || "",
-            categoria: p.categoria || "General",
-            precio: Number(p.precio || 0),
-            stock: Number(p.stock || 0)
-          });
+          const codigo = String(p.codigo || p.Codigo || p.CODIGO || "").trim();
+          const nombre = String(p.nombre || p.Nombre || p.NOMBRE || "").trim();
+          if (!codigo || !nombre) return;
+
+          const prodObj = {
+            codigo,
+            nombre,
+            marca: String(p.marca || p.Marca || p.MARCA || "").trim(),
+            categoria: String(p.Categoria || p.categoria || p.CATEGORÍA || p.Categoría || "General").trim(),
+            precio: Number(p.precio || p.Precio || p.PRECIO || 0),
+            stock: Number(p.stock || p.Stock || p.STOCK || 0)
+          };
+
+          importados.push(prodObj);
+          const idx = productos.findIndex(item => item.codigo === codigo);
+          if (idx !== -1) {
+            productos[idx] = prodObj;
+          } else {
+            productos.push(prodObj);
+          }
         });
 
-        guardarStorage();
+        guardarCacheLocal();
         renderInventario();
+        e.target.value = "";
+
+        await enviarAppsScript({
+          action: "importarProductos",
+          productos: importados
+        });
+
+        alert(`Se procesaron ${importados.length} productos con sus categorías.`);
       };
       reader.readAsBinaryString(archivo);
     });
@@ -1433,41 +1884,65 @@
     }
 
     /* =====================================
-       CIERRE DE CAJA
+       CIERRE DE CAJA Y REPORTE POR USUARIO
        ===================================== */
+    function poblarFiltroUsuarios() {
+      const select = document.getElementById("filtroUsuarioVentas");
+      if (!select) return;
+      const valorPrevio = select.value;
+      const setUsuarios = new Set(usuarios.map(u => String(u.usuario).trim()));
+      ventas.forEach(v => { if (v.usuario) setUsuarios.add(String(v.usuario).trim()); });
+
+      select.innerHTML = '<option value="TODOS">Todos los usuarios</option>';
+      setUsuarios.forEach(u => {
+        const opt = document.createElement("option");
+        opt.value = u;
+        opt.textContent = `Usuario: ${u}`;
+        select.appendChild(opt);
+      });
+      if ([...setUsuarios, "TODOS"].includes(valorPrevio)) select.value = valorPrevio;
+    }
+
     function renderCierre() {
       const tabla = document.getElementById("tablaVentas");
       if (!tabla) return;
 
+      const filtroUser = document.getElementById("filtroUsuarioVentas")?.value || "TODOS";
+      const ventasFiltradas = ventas.filter(v =>
+        filtroUser === "TODOS" || String(v.usuario || "").trim() === filtroUser
+      );
+
       tabla.innerHTML = "";
       let total = 0;
 
-      if (ventas.length === 0) {
+      if (ventasFiltradas.length === 0) {
         tabla.innerHTML = `
           <tr>
-            <td colspan="3" style="text-align:center; padding: 28px; color: var(--texto-secundario);">
-              Aún no se registran ventas en este turno.
+            <td colspan="7" style="text-align:center; padding: 28px; color: var(--texto-secundario);">
+              No hay ventas registradas para este filtro.
             </td>
           </tr>
         `;
       } else {
-        ventas.forEach(v => {
-          total += Number(v.total);
-          const fechaFormateada = new Date(v.fecha).toLocaleString('es-ES', {
-            dateStyle: 'medium',
-            timeStyle: 'short'
-          });
+        ventasFiltradas.forEach(v => {
+          const monto = Number(String(v.total || 0).replace(/[^0-9.-]+/g, ""));
+          total += monto;
+
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td>${fechaFormateada}</td>
-            <td><strong>$${v.total.toFixed(2)}</strong></td>
-            <td><span class="badge badge-cat">${v.metodo}</span></td>
+            <td><span class="code-pill">${v.id_venta || "-"}</span></td>
+            <td>${v.fecha || "-"}</td>
+            <td>${v.hora || "-"}</td>
+            <td><span class="badge badge-user">${v.usuario || "N/A"}</span></td>
+            <td><span class="badge badge-cat">${v.metodo_pago || v.metodo || "Efectivo"}</span></td>
+            <td><strong>$${monto.toFixed(2)}</strong></td>
+            <td style="max-width:320px; font-size:12px; color:var(--texto-secundario);">${v.detalle_items || "-"}</td>
           `;
           tabla.appendChild(tr);
         });
       }
 
-      const promedio = ventas.length > 0 ? (total / ventas.length) : 0;
+      const promedio = ventasFiltradas.length > 0 ? (total / ventasFiltradas.length) : 0;
 
       document.getElementById("dashboardCierre").innerHTML = `
         <div class="kpi-card">
@@ -1475,8 +1950,8 @@
             <i data-lucide="shopping-bag"></i>
           </div>
           <div class="kpi-info">
-            <span>Ventas Realizadas</span>
-            <strong>${ventas.length}</strong>
+            <span>Ventas (${filtroUser === "TODOS" ? "Global" : filtroUser})</span>
+            <strong>${ventasFiltradas.length}</strong>
           </div>
         </div>
         <div class="kpi-card">
@@ -1502,18 +1977,19 @@
       lucide.createIcons();
     }
 
-    function cerrarTurno() {
-      if (!confirm("¿Cerrar turno?")) {
-        return;
-      }
-      ventas = [];
-      localStorage.setItem("msa_ventas", JSON.stringify([]));
-      renderCierre();
-      alert("Turno reiniciado");
-    }
+    /* =====================================
+       ARRANQUE DEL SISTEMA
+       ===================================== */
+    (async function boot() {
+      lucide.createIcons();
+      await cargarDatosIniciales();
 
-    iniciarSistema();
-    renderCierre();
+      const sesionGuardada = sessionStorage.getItem("msa_sesion_usuario");
+      if (sesionGuardada) {
+        usuarioActual = JSON.parse(sesionGuardada);
+        activarInterfazUsuario();
+      }
+    })();
   </script>
 </body>
 </html>
