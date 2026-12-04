@@ -39,6 +39,8 @@
       --borde: #E2E8F0;
       --peligro: #DC2626;
       --peligro-suave: #FEF2F2;
+      --alerta: #D97706;
+      --alerta-suave: #FFFBEB;
 
       --sombra-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
       --sombra-md: 0 4px 16px -2px rgba(15, 23, 42, 0.07);
@@ -79,7 +81,7 @@
     .login-card {
       background: var(--superficie);
       width: 100%;
-      max-width: 430px;
+      max-width: 450px;
       padding: 36px 32px;
       border-radius: 22px;
       box-shadow: var(--sombra-lg);
@@ -89,7 +91,7 @@
 
     .login-header {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .login-icon {
@@ -136,9 +138,23 @@
       gap: 8px;
     }
 
+    .roles-helper {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      font-size: 12px;
+      color: var(--texto-secundario);
+    }
+
+    .roles-helper strong {
+      color: var(--texto-principal);
+    }
+
     .api-config-box {
-      margin-top: 20px;
-      padding-top: 16px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px dashed var(--borde);
     }
 
@@ -170,7 +186,7 @@
     header {
       background: var(--superficie);
       border-bottom: 1px solid var(--borde);
-      padding: 14px 32px;
+      padding: 12px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -178,7 +194,7 @@
       top: 0;
       z-index: 100;
       box-shadow: var(--sombra-sm);
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -189,8 +205,8 @@
     }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--verde-pino), var(--verde-menta));
       color: white;
@@ -206,7 +222,7 @@
     }
 
     .logo {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--verde-pino);
       letter-spacing: -0.02em;
@@ -223,26 +239,27 @@
 
     .menu {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       background: var(--fondo);
       padding: 5px;
       border-radius: 12px;
       border: 1px solid var(--borde);
+      flex-wrap: wrap;
     }
 
     .menu button {
       background: transparent;
       color: var(--texto-secundario);
       border: none;
-      padding: 10px 18px;
+      padding: 9px 14px;
       border-radius: 9px;
       cursor: pointer;
       font-family: inherit;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       transition: var(--transicion);
     }
 
@@ -257,21 +274,26 @@
       box-shadow: 0 2px 8px rgba(211, 120, 151, 0.35);
     }
 
+    .menu button.oculto-rol {
+      display: none !important;
+    }
+
     .user-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .user-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--verde-suave);
       color: var(--verde-pino);
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid rgba(69, 115, 89, 0.18);
     }
@@ -279,10 +301,10 @@
     .sync-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: #ECFDF5;
       color: #059669;
@@ -295,12 +317,47 @@
       border-color: #FDE68A;
     }
 
+    /* Indicador de Vencimiento en Header */
+    .expiry-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid var(--borde);
+      background: #ECFDF5;
+      color: #059669;
+      transition: var(--transicion);
+    }
+
+    .expiry-indicator.alerta-proxima {
+      background: var(--alerta-suave);
+      color: var(--alerta);
+      border-color: #FCD34D;
+      animation: pulseAlert 2s infinite;
+    }
+
+    .expiry-indicator.alerta-critica {
+      background: var(--peligro-suave);
+      color: var(--peligro);
+      border-color: #FCA5A5;
+      animation: pulseAlert 1.5s infinite;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.25); }
+      50% { box-shadow: 0 0 0 5px rgba(220, 38, 38, 0); }
+    }
+
     /* =====================================
        CONTENEDOR Y VISTAS
        ===================================== */
     main {
-      padding: 28px 32px;
-      max-width: 1400px;
+      padding: 24px 28px;
+      max-width: 1440px;
       width: 100%;
       margin: 0 auto;
       flex: 1;
@@ -324,13 +381,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
       gap: 12px;
     }
 
     .page-title {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--texto-principal);
       letter-spacing: -0.02em;
@@ -344,22 +401,22 @@
     }
 
     /* =====================================
-       TARJETAS (CARDS)
+       TARJETAS & ALERTAS
        ===================================== */
     .card {
       background: var(--superficie);
-      padding: 24px;
+      padding: 22px;
       border-radius: var(--radio-lg);
       box-shadow: var(--sombra-md);
       border: 1px solid var(--borde);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--borde);
       flex-wrap: wrap;
@@ -373,6 +430,28 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .alert-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid #FDE68A;
+      background: var(--alerta-suave);
+      color: #92400E;
+      font-size: 13px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .alert-banner.critico {
+      border-color: #FECACA;
+      background: var(--peligro-suave);
+      color: var(--peligro);
     }
 
     /* =====================================
@@ -414,10 +493,10 @@
 
     .field-label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--texto-secundario);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     /* =====================================
@@ -425,8 +504,8 @@
        ===================================== */
     .input {
       width: 100%;
-      height: 44px;
-      padding: 0 14px;
+      height: 42px;
+      padding: 0 12px;
       border: 1px solid var(--borde);
       border-radius: var(--radio-md);
       font-family: inherit;
@@ -466,24 +545,24 @@
        BOTONES
        ===================================== */
     .btn {
-      height: 44px;
-      padding: 0 18px;
+      height: 42px;
+      padding: 0 16px;
       border: none;
       border-radius: var(--radio-md);
       font-family: inherit;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: var(--transicion);
       white-space: nowrap;
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
@@ -521,6 +600,17 @@
       color: white;
     }
 
+    .btn-warning {
+      background: var(--alerta-suave);
+      color: var(--alerta);
+      border: 1px solid #FDE68A;
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      background: var(--alerta);
+      color: white;
+    }
+
     .btn-outline {
       background: var(--superficie);
       color: var(--texto-principal);
@@ -543,16 +633,16 @@
     }
 
     .btn-sm {
-      height: 36px;
-      padding: 0 12px;
+      height: 34px;
+      padding: 0 11px;
       font-size: 12px;
       border-radius: 8px;
     }
 
     .btn-checkout {
       width: 100%;
-      height: 52px;
-      font-size: 16px;
+      height: 50px;
+      font-size: 15px;
       font-weight: 700;
       margin-top: 16px;
     }
@@ -564,23 +654,23 @@
       background: linear-gradient(180deg, var(--superficie) 0%, var(--rosa-suave) 100%);
       border: 1px solid var(--rosa-pastel);
       position: sticky;
-      top: 90px;
+      top: 84px;
     }
 
     .total-display {
       background: var(--verde-pino);
       color: white;
-      padding: 20px;
+      padding: 18px 20px;
       border-radius: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 6px 16px rgba(69, 115, 89, 0.2);
     }
 
     .total-display span.label {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       opacity: 0.9;
       text-transform: uppercase;
@@ -588,7 +678,7 @@
     }
 
     .total-display span.amount {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -630,18 +720,18 @@
       background: var(--rosa-pastel);
       color: var(--texto-principal);
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 14px 16px;
+      padding: 12px 14px;
       text-align: left;
       white-space: nowrap;
     }
 
     table td {
-      padding: 13px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--borde);
-      font-size: 14px;
+      font-size: 13px;
       vertical-align: middle;
     }
 
@@ -654,8 +744,8 @@
     }
 
     .qty-input {
-      width: 72px;
-      height: 36px;
+      width: 68px;
+      height: 34px;
       padding: 0 8px;
       text-align: center;
       border: 1px solid var(--borde);
@@ -671,10 +761,11 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .badge-cat {
@@ -693,38 +784,60 @@
       border: 1px solid #FECACA;
     }
 
+    .badge-warn {
+      background: var(--alerta-suave);
+      color: var(--alerta);
+      border: 1px solid #FDE68A;
+    }
+
     .badge-ok {
       background: #ECFDF5;
       color: #059669;
     }
 
+    .badge-entrada {
+      background: #ECFDF5;
+      color: #059669;
+      border: 1px solid #A7F3D0;
+    }
+
+    .badge-salida {
+      background: var(--peligro-suave);
+      color: var(--peligro);
+      border: 1px solid #FECACA;
+    }
+
     tr.stock-bajo {
-      background-color: #FFF8F8;
+      background-color: #FFF9F9;
+    }
+
+    tr.fila-vencida {
+      background-color: #FEF2F2;
     }
 
     .code-pill {
       font-family: monospace;
       background: var(--fondo);
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12px;
       border: 1px solid var(--borde);
       color: var(--texto-secundario);
     }
 
     .acciones {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: nowrap;
     }
 
     /* =====================================
-       FORMULARIO DE INVENTARIO
+       FORMULARIOS & FILTROS
        ===================================== */
     .grid-form {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
       align-items: end;
     }
 
@@ -734,10 +847,10 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      padding: 14px 18px;
+      padding: 14px 16px;
       background: var(--fondo);
       border-radius: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border: 1px solid var(--borde);
     }
 
@@ -752,114 +865,219 @@
     }
 
     /* =====================================
-       DASHBOARD CIERRE DE CAJA (KPIs)
+       DASHBOARD KPIs
        ===================================== */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
     }
 
     .kpi-card {
       background: var(--superficie);
       border: 1px solid var(--borde);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       box-shadow: var(--sombra-sm);
     }
 
     .kpi-icon {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
-    .kpi-icon.pink {
-      background: var(--rosa-pastel);
-      color: var(--rosa-intenso);
-    }
-
-    .kpi-icon.green {
-      background: var(--verde-suave);
-      color: var(--verde-pino);
-    }
+    .kpi-icon.pink { background: var(--rosa-pastel); color: var(--rosa-intenso); }
+    .kpi-icon.green { background: var(--verde-suave); color: var(--verde-pino); }
+    .kpi-icon.amber { background: var(--alerta-suave); color: var(--alerta); }
+    .kpi-icon.red { background: var(--peligro-suave); color: var(--peligro); }
 
     .kpi-info span {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--texto-secundario);
       font-weight: 600;
     }
 
     .kpi-info strong {
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--texto-principal);
+    }
+
+    /* =====================================
+       MODALES (TICKET Y DEVOLUCIÓN)
+       ===================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-overlay.abierto {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--superficie);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--sombra-lg);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card.wide {
+      max-width: 680px;
+    }
+
+    /* Estilo del Ticket Imprimible */
+    .ticket-paper {
+      font-family: 'Courier New', Courier, monospace;
+      background: #FFFDF8;
+      border: 1px dashed #CBD5E1;
+      border-radius: 8px;
+      padding: 18px;
+      color: #0F172A;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .ticket-center {
+      text-align: center;
+    }
+
+    .ticket-divider {
+      border-top: 1px dashed #94A3B8;
+      margin: 10px 0;
+    }
+
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ticket-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      background: transparent;
+    }
+
+    .ticket-table th, .ticket-table td {
+      padding: 4px 2px;
+      font-size: 12px;
+      border-bottom: none;
+      background: transparent;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .ticket-table th {
+      border-bottom: 1px dashed #94A3B8;
+      color: #0F172A;
+    }
+
+    .ticket-total-row {
+      font-size: 15px;
+      font-weight: 800;
     }
 
     /* =====================================
        FOOTER
        ===================================== */
     footer {
-      padding: 20px;
+      padding: 18px;
       text-align: center;
       color: var(--texto-secundario);
-      font-size: 13px;
+      font-size: 12px;
       border-top: 1px solid var(--borde);
       background: var(--superficie);
       margin-top: auto;
     }
 
     /* =====================================
+       IMPRESIÓN (TICKET O REPORTE)
+       ===================================== */
+    @media print {
+      body.printing-ticket #appContainer,
+      body.printing-ticket #loginScreen,
+      body.printing-ticket #devolucionModal,
+      body.printing-ticket .no-print {
+        display: none !important;
+      }
+
+      body.printing-ticket #ticketModal {
+        position: static !important;
+        display: block !important;
+        background: white !important;
+        padding: 0 !important;
+      }
+
+      body.printing-ticket .modal-card {
+        box-shadow: none !important;
+        max-width: 80mm !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+      }
+
+      body.printing-ticket .ticket-paper {
+        border: none !important;
+        background: white !important;
+        padding: 4px !important;
+      }
+
+      body.printing-report header,
+      body.printing-report footer,
+      body.printing-report .no-print,
+      body.printing-report .modal-overlay {
+        display: none !important;
+      }
+
+      body.printing-report main {
+        padding: 0 !important;
+      }
+    }
+
+    /* =====================================
        RESPONSIVE MÓVIL
        ===================================== */
     @media (max-width: 960px) {
-      .pos-layout {
-        grid-template-columns: 1fr;
-      }
-      .checkout-panel {
-        position: static;
-      }
+      .pos-layout { grid-template-columns: 1fr; }
+      .checkout-panel { position: static; }
     }
 
     @media (max-width: 768px) {
       header {
         flex-direction: column;
         align-items: stretch;
-        padding: 14px 16px;
-        gap: 12px;
+        padding: 12px 16px;
       }
-      .menu {
-        width: 100%;
-      }
-      .menu button {
-        flex: 1;
-        justify-content: center;
-        padding: 10px 8px;
-        font-size: 13px;
-      }
-      .user-bar {
-        justify-content: space-between;
-      }
-      main {
-        padding: 16px;
-      }
-      .card {
-        padding: 16px;
-      }
-      .input-group {
-        flex-direction: column;
-      }
-      .scanner-controls .btn {
-        flex: 1;
-      }
+      .menu { width: 100%; }
+      .menu button { flex: 1; justify-content: center; padding: 9px 6px; font-size: 12px; }
+      .user-bar { justify-content: space-between; }
+      main { padding: 14px; }
+      .card { padding: 16px; }
+      .input-group { flex-direction: column; }
+      .scanner-controls .btn { flex: 1; }
     }
   </style>
 </head>
@@ -876,7 +1094,7 @@
           <i data-lucide="store" width="30" height="30"></i>
         </div>
         <h1 class="login-title">Mini Super Buen amigo</h1>
-        <p class="login-subtitle">Inicia sesión para operar el Punto de Venta</p>
+        <p class="login-subtitle">Inicia sesión según tu perfil operativo</p>
       </div>
 
       <div id="loginError" class="login-error">
@@ -887,7 +1105,7 @@
       <form onsubmit="iniciarSesion(event)">
         <div class="login-field">
           <label class="field-label" for="loginUser">Usuario</label>
-          <input id="loginUser" class="input" type="text" placeholder="Ej. admin o cajero1" required autocomplete="username">
+          <input id="loginUser" class="input" type="text" placeholder="Ej. admin, bodega, ventasbodega" required autocomplete="username">
         </div>
 
         <div class="login-field">
@@ -895,11 +1113,18 @@
           <input id="loginPass" class="input" type="password" placeholder="••••" required autocomplete="current-password">
         </div>
 
-        <button id="btnLogin" type="submit" class="btn btn-primary" style="width: 100%; height: 48px; font-size: 15px;">
+        <button id="btnLogin" type="submit" class="btn btn-primary" style="width: 100%; height: 46px; font-size: 15px;">
           <i data-lucide="log-in" width="18" height="18"></i>
           Ingresar al Sistema
         </button>
       </form>
+
+      <div class="roles-helper">
+        <div style="margin-bottom:4px;"><strong>Perfiles disponibles (clave respaldo: 1234):</strong></div>
+        <div>• <strong>admin:</strong> Acceso total (POS, Bodega, Kardex, Facturación).</div>
+        <div>• <strong>bodega:</strong> Detalles de productos, vencimientos, ubicaciones y Kardex.</div>
+        <div>• <strong>ventasbodega:</strong> POS, Inventario/Bodega, Kardex y Facturación/Devoluciones.</div>
+      </div>
 
       <div class="api-config-box">
         <button type="button" class="api-toggle" onclick="toggleConfigApi()">
@@ -928,37 +1153,50 @@
         </div>
         <div class="logo-text">
           <div class="logo">Mini Super Buen amigo</div>
-          <span class="logo-sub">Conectado a Google Sheets</span>
+          <span class="logo-sub" id="rolSubtitulo">POS Cloud & Bodega</span>
         </div>
       </div>
 
       <nav class="menu">
-        <button id="nav-ventas" class="nav-activo" onclick="mostrarVista('ventas')">
-          <i data-lucide="shopping-cart" width="18" height="18"></i>
+        <button id="nav-ventas" onclick="mostrarVista('ventas')">
+          <i data-lucide="shopping-cart" width="16" height="16"></i>
           POS
         </button>
         <button id="nav-inventario" onclick="mostrarVista('inventario')">
-          <i data-lucide="package" width="18" height="18"></i>
+          <i data-lucide="package" width="16" height="16"></i>
           Inventario
         </button>
+        <button id="nav-movimientos" onclick="mostrarVista('movimientos')">
+          <i data-lucide="arrow-left-right" width="16" height="16"></i>
+          Entradas / Salidas
+        </button>
         <button id="nav-cierre" onclick="mostrarVista('cierre')">
-          <i data-lucide="bar-chart-3" width="18" height="18"></i>
-          Cierre
+          <i data-lucide="file-spreadsheet" width="16" height="16"></i>
+          Facturación y Cierre
         </button>
       </nav>
 
       <div class="user-bar">
+        <!-- Indicador de Vencimiento Cercano -->
+        <button id="indicadorVencimiento" class="expiry-indicator" onclick="irAVencimientos()" title="Ver productos próximos a vencer o vencidos">
+          <i data-lucide="calendar-clock" width="14" height="14"></i>
+          <span id="textoIndicadorVencimiento">Vencimientos OK</span>
+        </button>
+
         <span id="syncStatus" class="sync-badge">
           <i data-lucide="cloud-check" width="14" height="14"></i>
           Google Sheet
         </span>
+
         <div class="user-pill">
-          <i data-lucide="user-check" width="15" height="15"></i>
+          <i data-lucide="user-check" width="14" height="14"></i>
           <span id="usuarioActivoLabel">Usuario</span>
         </div>
+
         <button class="btn btn-outline btn-sm" onclick="sincronizarDesdeSheets()" title="Sincronizar con Google Sheets">
           <i data-lucide="refresh-cw" width="14" height="14"></i>
         </button>
+
         <button class="btn btn-danger btn-sm" onclick="cerrarSesion()">
           <i data-lucide="log-out" width="14" height="14"></i>
           Salir
@@ -971,7 +1209,7 @@
       <!-- ===================================
            VISTA 1: PUNTO DE VENTA (POS)
            =================================== -->
-      <section id="ventas" class="vista activa">
+      <section id="ventas" class="vista">
         <div class="page-header">
           <h1 class="page-title">
             <i data-lucide="scan-barcode"></i>
@@ -986,7 +1224,7 @@
               <div class="card-header">
                 <h2 class="card-title">
                   <i data-lucide="camera" width="18" height="18"></i>
-                  Lectura de Productos
+                  Lectura y Búsqueda de Productos
                 </h2>
               </div>
 
@@ -1009,9 +1247,10 @@
                 </div>
               </div>
 
-              <label class="field-label" for="codigoVenta">Escaneo o Ingreso Manual</label>
+              <label class="field-label" for="codigoVenta">Escaneo, Código o Nombre del Producto</label>
               <div class="input-group">
-                <input id="codigoVenta" class="input" placeholder="Ingresa o escanea el código de barras..." onkeydown="if(event.key==='Enter') agregarPorCodigo()">
+                <input id="codigoVenta" list="listaProductosPOS" class="input" placeholder="Ingresa o escanea el código de barras..." onkeydown="if(event.key==='Enter') agregarPorCodigo()">
+                <datalist id="listaProductosPOS"></datalist>
                 <button class="btn btn-primary" onclick="agregarPorCodigo()">
                   <i data-lucide="plus" width="18" height="18"></i>
                   Agregar
@@ -1032,7 +1271,7 @@
                   <thead>
                     <tr>
                       <th>Código</th>
-                      <th>Producto</th>
+                      <th>Producto / Ubicación</th>
                       <th>Categoría</th>
                       <th>Cantidad</th>
                       <th>Precio</th>
@@ -1062,7 +1301,7 @@
 
             <div style="margin-bottom: 14px;">
               <label class="field-label" for="metodoPago">Método de Pago</label>
-              <select id="metodoPago" class="input">
+              <select id="metodoPago" class="input" onchange="gestionarMetodoPago()">
                 <option value="Efectivo">Efectivo</option>
                 <option value="Tarjeta">Tarjeta</option>
               </select>
@@ -1074,45 +1313,58 @@
             </div>
 
             <div class="cambio-box">
-              <span style="font-weight: 600; color: var(--texto-secundario);">Cambio a devolver:</span>
+              <span style="font-weight: 600; color: var(--texto-secundario);">Vuelto a entregar:</span>
               <strong id="cambioVenta">$0.00</strong>
             </div>
 
             <button id="btnFinalizarVenta" class="btn btn-primary btn-checkout" onclick="finalizarVenta()">
-              <i data-lucide="check-circle-2" width="20" height="20"></i>
-              Finalizar y Guardar en Sheet
+              <i data-lucide="receipt" width="20" height="20"></i>
+              Finalizar Venta y Emitir Ticket
             </button>
           </div>
         </div>
       </section>
 
       <!-- ===================================
-           VISTA 2: INVENTARIO (HOJA PRODUCTOS)
+           VISTA 2: INVENTARIO Y BODEGA
            =================================== -->
       <section id="inventario" class="vista">
         <div class="page-header">
           <h1 class="page-title">
             <i data-lucide="boxes"></i>
-            Inventario (Hoja: Productos)
+            Inventario y Detalles de Bodega
           </h1>
-          <input id="buscarInventario" class="input" style="max-width: 300px;" placeholder="Buscar por código, nombre o categoría..." oninput="renderInventario()">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; cursor:pointer; background:var(--superficie); padding:8px 12px; border-radius:10px; border:1px solid var(--borde);">
+              <input type="checkbox" id="filtroSoloVencimiento" onchange="renderInventario()">
+              Solo vencidos / próximos a vencer (≤ 30d)
+            </label>
+            <input id="buscarInventario" class="input" style="max-width: 280px;" placeholder="Buscar código, nombre, ubicación..." oninput="renderInventario()">
+          </div>
         </div>
 
-        <div class="card">
+        <!-- Banner dinámico de alerta de vencimiento -->
+        <div id="bannerAlertaVencimiento" style="display:none;"></div>
+
+        <div class="card" id="cardFormularioProducto">
           <div class="card-header">
             <h2 class="card-title">
               <i data-lucide="plus-circle" width="18" height="18"></i>
-              Registrar o Actualizar Producto en Google Sheets
+              <span id="tituloFormProducto">Registrar o Actualizar Detalles del Producto</span>
             </h2>
+            <button type="button" class="btn btn-outline btn-sm" onclick="limpiarFormulario()">
+              <i data-lucide="eraser" width="14" height="14"></i>
+              Limpiar Campos
+            </button>
           </div>
 
           <div class="grid-form">
             <div>
-              <label class="field-label">Código de Barras</label>
+              <label class="field-label">Código de Barras *</label>
               <input id="codigoProducto" class="input" placeholder="Ej. 750100000189">
             </div>
             <div>
-              <label class="field-label">Nombre del Producto</label>
+              <label class="field-label">Nombre del Producto *</label>
               <input id="nombreProducto" class="input" placeholder="Ej. Jugo de Naranja">
             </div>
             <div>
@@ -1122,6 +1374,14 @@
             <div>
               <label class="field-label">Categoría</label>
               <input id="categoriaProducto" class="input" placeholder="Ej. Bebidas">
+            </div>
+            <div>
+              <label class="field-label">Ubicación en Bodega / Tienda</label>
+              <input id="ubicacionProducto" class="input" placeholder="Ej. Pasillo 2 - Estante A">
+            </div>
+            <div>
+              <label class="field-label">Fecha de Vencimiento</label>
+              <input id="vencimientoProducto" type="date" class="input">
             </div>
             <div>
               <label class="field-label">Precio ($)</label>
@@ -1134,7 +1394,7 @@
             <div>
               <button id="btnGuardarProducto" class="btn btn-primary" style="width: 100%;" onclick="guardarProducto()">
                 <i data-lucide="save" width="16" height="16"></i>
-                Guardar en Sheet
+                Guardar Detalles
               </button>
             </div>
           </div>
@@ -1144,14 +1404,20 @@
           <div class="toolbar-inventario">
             <div class="excel-box">
               <i data-lucide="file-spreadsheet" width="20" height="20"></i>
-              <span>Importar Excel a Google Sheet:</span>
+              <span>Importar Excel (incluye ubicación y vencimiento):</span>
               <input type="file" id="excelFile" accept=".xlsx,.xls">
             </div>
 
-            <button class="btn btn-secondary" onclick="exportarProductos()">
-              <i data-lucide="download" width="16" height="16"></i>
-              Exportar JSON
-            </button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="exportarInventarioExcel()">
+                <i data-lucide="sheet" width="15" height="15"></i>
+                Exportar Excel
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="exportarProductos()">
+                <i data-lucide="download" width="15" height="15"></i>
+                Exportar JSON
+              </button>
+            </div>
           </div>
 
           <div class="table-responsive">
@@ -1159,9 +1425,10 @@
               <thead>
                 <tr>
                   <th>Código</th>
-                  <th>Producto</th>
-                  <th>Marca</th>
+                  <th>Producto / Marca</th>
                   <th>Categoría</th>
+                  <th>Ubicación</th>
+                  <th>Fecha Vencimiento</th>
                   <th>Precio</th>
                   <th>Stock</th>
                   <th>Etiqueta</th>
@@ -1175,22 +1442,165 @@
       </section>
 
       <!-- ===================================
-           VISTA 3: CIERRE DE CAJA (HOJA VENTAS)
+           VISTA 3: ENTRADAS Y SALIDAS (KARDEX)
+           =================================== -->
+      <section id="movimientos" class="vista">
+        <div class="page-header">
+          <h1 class="page-title">
+            <i data-lucide="arrow-left-right"></i>
+            Entradas y Salidas de Productos
+          </h1>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <select id="filtroTipoMovimiento" class="input" style="width:auto;" onchange="renderMovimientos()">
+              <option value="TODOS">Todos los tipos</option>
+              <option value="ENTRADA">Solo Entradas</option>
+              <option value="SALIDA">Solo Salidas</option>
+            </select>
+            <input id="buscarMovimiento" class="input" style="max-width: 240px;" placeholder="Buscar producto o motivo..." oninput="renderMovimientos()">
+          </div>
+        </div>
+
+        <!-- Registro manual de Entrada / Salida -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i data-lucide="package-plus" width="18" height="18"></i>
+              Registrar Entrada o Salida Manual (Bodega)
+            </h2>
+          </div>
+
+          <div class="grid-form">
+            <div>
+              <label class="field-label">Producto (Código o Nombre)</label>
+              <input id="movCodigoProducto" list="listaProductosMov" class="input" placeholder="Selecciona o escribe código...">
+              <datalist id="listaProductosMov"></datalist>
+            </div>
+            <div>
+              <label class="field-label">Tipo de Movimiento</label>
+              <select id="movTipo" class="input">
+                <option value="ENTRADA">ENTRADA (+ Stock / Reposición)</option>
+                <option value="SALIDA">SALIDA (- Stock / Merma / Vencido)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Cantidad</label>
+              <input id="movCantidad" type="number" min="1" class="input" placeholder="1">
+            </div>
+            <div>
+              <label class="field-label">Motivo / Detalle</label>
+              <input id="movMotivo" class="input" placeholder="Ej. Compra a proveedor, Producto dañado...">
+            </div>
+            <div>
+              <button class="btn btn-primary" style="width:100%;" onclick="registrarMovimientoManual()">
+                <i data-lucide="check" width="16" height="16"></i>
+                Registrar Movimiento
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="kpiMovimientos" class="kpi-grid"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i data-lucide="history" width="18" height="18"></i>
+              Historial de Entradas y Salidas
+            </h2>
+            <button class="btn btn-outline btn-sm" onclick="exportarMovimientosExcel()">
+              <i data-lucide="sheet" width="14" height="14"></i>
+              Exportar Kardex Excel
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Mov.</th>
+                  <th>Fecha / Hora</th>
+                  <th>Tipo</th>
+                  <th>Motivo</th>
+                  <th>Código</th>
+                  <th>Producto</th>
+                  <th>Ubicación</th>
+                  <th>Cantidad</th>
+                  <th>Stock Ant. → Nuevo</th>
+                  <th>Usuario</th>
+                  <th>Ref.</th>
+                </tr>
+              </thead>
+              <tbody id="tablaMovimientos"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================
+           VISTA 4: FACTURACIÓN, CIERRE Y DEVOLUCIONES
            =================================== -->
       <section id="cierre" class="vista">
         <div class="page-header">
           <h1 class="page-title">
             <i data-lucide="calculator"></i>
-            Registro de Ventas y Cierre (Hoja: Ventas)
+            Reporte de Facturación, Cierre y Devoluciones
           </h1>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <select id="filtroUsuarioVentas" class="input" style="width:auto; min-width:180px;" onchange="renderCierre()">
-              <option value="TODOS">Todos los usuarios</option>
-            </select>
-            <button class="btn btn-outline" onclick="sincronizarDesdeSheets()">
-              <i data-lucide="refresh-cw" width="16" height="16"></i>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="imprimirReporteFacturacion()">
+              <i data-lucide="printer" width="15" height="15"></i>
+              Imprimir Reporte
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="exportarFacturacionExcel()">
+              <i data-lucide="file-spreadsheet" width="15" height="15"></i>
+              Exportar Reporte Excel
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="sincronizarDesdeSheets()">
+              <i data-lucide="refresh-cw" width="15" height="15"></i>
               Actualizar
             </button>
+          </div>
+        </div>
+
+        <!-- Filtros del Reporte de Facturación -->
+        <div class="card no-print">
+          <div class="grid-form">
+            <div>
+              <label class="field-label">Fecha Desde</label>
+              <input id="filtroFechaDesde" type="date" class="input" onchange="renderCierre()">
+            </div>
+            <div>
+              <label class="field-label">Fecha Hasta</label>
+              <input id="filtroFechaHasta" type="date" class="input" onchange="renderCierre()">
+            </div>
+            <div>
+              <label class="field-label">Usuario / Cajero</label>
+              <select id="filtroUsuarioVentas" class="input" onchange="renderCierre()">
+                <option value="TODOS">Todos los usuarios</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Método de Pago</label>
+              <select id="filtroMetodoVentas" class="input" onchange="renderCierre()">
+                <option value="TODOS">Todos</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Tarjeta">Tarjeta</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Estado de Factura</label>
+              <select id="filtroEstadoVentas" class="input" onchange="renderCierre()">
+                <option value="TODOS">Todos</option>
+                <option value="Completada">Completada</option>
+                <option value="Devolución Parcial">Devolución Parcial</option>
+                <option value="Devuelta">Devuelta</option>
+              </select>
+            </div>
+            <div>
+              <button class="btn btn-soft" style="width:100%;" onclick="limpiarFiltrosFacturacion()">
+                <i data-lucide="rotate-ccw" width="15" height="15"></i>
+                Limpiar Filtros
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1200,7 +1610,7 @@
           <div class="card-header">
             <h2 class="card-title">
               <i data-lucide="receipt" width="18" height="18"></i>
-              Historial de Ventas Registradas
+              Detalle de Facturación y Tickets
             </h2>
           </div>
 
@@ -1208,13 +1618,15 @@
             <table>
               <thead>
                 <tr>
-                  <th>ID Venta</th>
-                  <th>Fecha</th>
-                  <th>Hora</th>
+                  <th>ID Factura</th>
+                  <th>Fecha / Hora</th>
                   <th>Usuario</th>
                   <th>Método</th>
-                  <th>Total</th>
+                  <th>Total Venta</th>
+                  <th>Recibido / Vuelto</th>
+                  <th>Estado</th>
                   <th>Detalle Artículos</th>
+                  <th class="no-print">Acciones</th>
                 </tr>
               </thead>
               <tbody id="tablaVentas"></tbody>
@@ -1226,8 +1638,96 @@
     </main>
 
     <footer>
-      Mini Super Buen amigo &bull; Base de Datos sincronizada con Google Sheets
+      Mini Super Buen amigo &bull; POS Cloud, Bodega, Vencimientos y Facturación
     </footer>
+  </div>
+
+  <!-- ===================================
+       MODAL: TICKET DE VENTA
+       =================================== -->
+  <div id="ticketModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="font-size:16px; font-weight:800; color:var(--verde-pino); display:flex; align-items:center; gap:8px;">
+          <i data-lucide="receipt" width="18" height="18"></i>
+          Comprobante / Ticket de Venta
+        </h3>
+        <button class="btn btn-outline btn-sm" onclick="cerrarTicketModal()">
+          <i data-lucide="x" width="15" height="15"></i>
+        </button>
+      </div>
+
+      <div id="ticketContenido" class="ticket-paper"></div>
+
+      <div class="no-print" style="display:flex; gap:10px; margin-top:16px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="imprimirTicket()">
+          <i data-lucide="printer" width="16" height="16"></i>
+          Imprimir Ticket
+        </button>
+        <button class="btn btn-outline" onclick="cerrarTicketModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================
+       MODAL: DEVOLUCIÓN DE COMPRA Y RETORNO A INVENTARIO
+       =================================== -->
+  <div id="devolucionModal" class="modal-overlay">
+    <div class="modal-card wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--borde);">
+        <h3 style="font-size:17px; font-weight:800; color:var(--peligro); display:flex; align-items:center; gap:8px;">
+          <i data-lucide="undo-2" width="20" height="20"></i>
+          Devolución de Compra y Retorno a Inventario
+        </h3>
+        <button class="btn btn-outline btn-sm" onclick="cerrarDevolucionModal()">
+          <i data-lucide="x" width="15" height="15"></i>
+        </button>
+      </div>
+
+      <div id="devolucionInfoVenta" style="background:var(--fondo); padding:12px 14px; border-radius:10px; margin-bottom:14px; font-size:13px;"></div>
+
+      <div class="table-responsive" style="margin-bottom:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Comprado</th>
+              <th>Ya Devuelto</th>
+              <th>A Devolver</th>
+              <th>P. Unitario</th>
+              <th>Subtotal Devol.</th>
+            </tr>
+          </thead>
+          <tbody id="tablaItemsDevolucion"></tbody>
+        </table>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+        <div>
+          <label class="field-label" for="motivoDevolucion">Motivo de Devolución</label>
+          <input id="motivoDevolucion" class="input" placeholder="Ej. Cambio de cliente, producto defectuoso...">
+        </div>
+        <div style="display:flex; align-items:end;">
+          <label style="display:flex; align-items:center; gap:8px; background:var(--verde-suave); color:var(--verde-pino); padding:10px 14px; border-radius:10px; font-size:13px; font-weight:700; width:100%; cursor:pointer; border:1px solid rgba(69,115,89,0.2);">
+            <input type="checkbox" id="retornarInventarioCheck" checked>
+            Retornar unidades al inventario (+ Stock)
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; background:var(--peligro-suave); padding:14px 16px; border-radius:12px; border:1px solid #FECACA; margin-bottom:16px;">
+        <span style="font-weight:700; color:var(--peligro);">Total a Reembolsar / Devolver:</span>
+        <strong id="totalReembolsoDevolucion" style="font-size:22px; color:var(--peligro);">$0.00</strong>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="cerrarDevolucionModal()">Cancelar</button>
+        <button class="btn btn-danger" style="background:var(--peligro); color:white;" onclick="confirmarDevolucion()">
+          <i data-lucide="check-circle-2" width="16" height="16"></i>
+          Confirmar Devolución
+        </button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1235,8 +1735,8 @@
        CONFIGURACIÓN GOOGLE SHEETS
        ===================================== */
     const SHEET_ID = "1a7yEtTkqQIwLPi3DhpQLTVZrNeJ-_6sySsIrHO5U74I";
-    // Pega aquí tu URL de Google Apps Script publicada como Aplicación Web:
-    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjj3D1O3HCpup_EWzrznPRq1tovNIbj2zlIDZdgcRnZQHBvJPBlLSaAhT6DNlIoTUU/exec";
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzfH6GzKli0aKOhono9RPZzQA_crDKOxjPv-6x_tC-K0wj8plQDK71EYIKmiaLrn_37/exec";
+    const DIAS_ALERTA_VENCIMIENTO = 30;
 
     function getAppsScriptUrl() {
       return localStorage.getItem("msa_apps_script_url") || DEFAULT_APPS_SCRIPT_URL;
@@ -1257,24 +1757,177 @@
     }
 
     /* =====================================
-       ESTADO GLOBAL DE LA APLICACIÓN
+       ESTADO GLOBAL Y ROLES
        ===================================== */
     let usuarios = [];
     let productos = [];
     let ventas = [];
+    let movimientos = [];
     let carrito = [];
     let usuarioActual = null;
+    let ventaEnDevolucion = null;
     let scanner = null;
     let scannerActivo = false;
 
-    // Usuarios de respaldo por si aún no se configura la URL de escritura
     const USUARIOS_RESPALDO = [
       { usuario: "admin", password: "1234", nombre: "Administrador", rol: "Admin" },
-      { usuario: "cajero1", password: "1234", nombre: "Cajero Turno 1", rol: "Cajero" }
+      { usuario: "bodega", password: "1234", nombre: "Encargado Bodega", rol: "Bodega" },
+      { usuario: "ventasbodega", password: "1234", nombre: "Ventas y Bodega", rol: "Ventas Bodega" }
     ];
 
+    function obtenerPermisosRol(rolRaw) {
+      const rol = String(rolRaw || "Cajero").trim().toLowerCase();
+      if (rol.includes("admin")) {
+        return {
+          nombreRol: "Admin",
+          vistas: ["ventas", "inventario", "movimientos", "cierre"],
+          puedeEliminarProducto: true,
+          puedeEditarDetalles: true,
+          puedeDevolver: true,
+          vistaInicial: "ventas"
+        };
+      }
+      if (rol === "bodega") {
+        return {
+          nombreRol: "Bodega",
+          vistas: ["inventario", "movimientos"],
+          puedeEliminarProducto: false,
+          puedeEditarDetalles: true,
+          puedeDevolver: false,
+          vistaInicial: "inventario"
+        };
+      }
+      // Perfil "Ventas Bodega" (o cajero con acceso a bodega)
+      return {
+        nombreRol: "Ventas Bodega",
+        vistas: ["ventas", "inventario", "movimientos", "cierre"],
+        puedeEliminarProducto: false,
+        puedeEditarDetalles: true,
+        puedeDevolver: true,
+        vistaInicial: "ventas"
+      };
+    }
+
     /* =====================================
-       LECTURA DESDE GOOGLE SHEETS (GVIZ + APPS SCRIPT)
+       UTILIDADES DE FECHA Y VENCIMIENTO
+       ===================================== */
+    function parseFechaLocal(fechaStr) {
+      if (!fechaStr) return null;
+      const limpio = String(fechaStr).trim();
+      // Soporta YYYY-MM-DD
+      const isoMatch = limpio.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (isoMatch) {
+        return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+      }
+      // Soporta DD/MM/YYYY
+      const latamMatch = limpio.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (latamMatch) {
+        return new Date(Number(latamMatch[3]), Number(latamMatch[2]) - 1, Number(latamMatch[1]));
+      }
+      const d = new Date(limpio);
+      return isNaN(d.getTime()) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    function formatearFechaISO(fechaStr) {
+      const d = parseFechaLocal(fechaStr);
+      if (!d) return "";
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function evaluarVencimiento(fechaVencimiento) {
+      if (!fechaVencimiento) return { estado: "sin_fecha", dias: null, texto: "Sin fecha" };
+      const hoy = new Date();
+      const hoyLim = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+      const venc = parseFechaLocal(fechaVencimiento);
+      if (!venc) return { estado: "sin_fecha", dias: null, texto: "Sin fecha" };
+
+      const diffMs = venc.getTime() - hoyLim.getTime();
+      const dias = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+      if (dias < 0) {
+        return { estado: "vencido", dias, texto: `Vencido (${Math.abs(dias)}d)` };
+      }
+      if (dias === 0) {
+        return { estado: "vencido", dias: 0, texto: "Vence HOY" };
+      }
+      if (dias <= DIAS_ALERTA_VENCIMIENTO) {
+        return { estado: "proximo", dias, texto: `Vence en ${dias}d` };
+      }
+      return { estado: "vigente", dias, texto: `Vigente (${dias}d)` };
+    }
+
+    function actualizarIndicadorVencimientos() {
+      const btn = document.getElementById("indicadorVencimiento");
+      const txt = document.getElementById("textoIndicadorVencimiento");
+      const banner = document.getElementById("bannerAlertaVencimiento");
+      if (!btn || !txt) return;
+
+      let vencidos = 0;
+      let proximos = 0;
+
+      productos.forEach(p => {
+        if (p.stock <= 0) return; // Solo alertar si hay stock físico
+        const info = evaluarVencimiento(p.fecha_vencimiento);
+        if (info.estado === "vencido") vencidos++;
+        else if (info.estado === "proximo") proximos++;
+      });
+
+      btn.classList.remove("alerta-proxima", "alerta-critica");
+
+      if (vencidos > 0) {
+        btn.classList.add("alerta-critica");
+        txt.textContent = `${vencidos} Vencido(s) · ${proximos} Próx.`;
+      } else if (proximos > 0) {
+        btn.classList.add("alerta-proxima");
+        txt.textContent = `${proximos} Próx. a vencer`;
+      } else {
+        txt.textContent = "Vencimientos OK";
+      }
+
+      if (banner) {
+        if (vencidos > 0 || proximos > 0) {
+          banner.style.display = "flex";
+          banner.className = `alert-banner ${vencidos > 0 ? "critico" : ""}`;
+          banner.innerHTML = `
+            <div style="display:flex; align-items:center; gap:10px;">
+              <i data-lucide="alert-triangle" width="20" height="20"></i>
+              <span>
+                Alerta de Caducidad: Hay <strong>${vencidos}</strong> producto(s) vencido(s) y
+                <strong>${proximos}</strong> próximo(s) a vencer en los siguientes ${DIAS_ALERTA_VENCIMIENTO} días.
+              </span>
+            </div>
+            <button class="btn btn-sm ${vencidos > 0 ? "btn-danger" : "btn-warning"}" onclick="filtrarSoloPorVencer()">
+              Ver Productos Alertados
+            </button>
+          `;
+        } else {
+          banner.style.display = "none";
+        }
+      }
+
+      lucide.createIcons();
+    }
+
+    function irAVencimientos() {
+      const perms = obtenerPermisosRol(usuarioActual?.rol);
+      if (!perms.vistas.includes("inventario")) return;
+      mostrarVista("inventario");
+      filtrarSoloPorVencer();
+    }
+
+    function filtrarSoloPorVencer() {
+      const chk = document.getElementById("filtroSoloVencimiento");
+      if (chk) {
+        chk.checked = true;
+        renderInventario();
+      }
+    }
+
+    /* =====================================
+       SINCRONIZACIÓN CON GOOGLE SHEETS
        ===================================== */
     async function leerHojaPublicaGviz(sheetName) {
       const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
@@ -1291,7 +1944,7 @@
         cols.forEach((colName, idx) => {
           if (!colName) return;
           const cell = r.c[idx];
-          obj[colName] = cell ? (cell.f !== undefined && colName === "fecha" ? cell.f : (cell.v !== null ? cell.v : "")) : "";
+          obj[colName] = cell ? (cell.f !== undefined && (colName === "fecha" || colName === "fecha_vencimiento") ? cell.f : (cell.v !== null ? cell.v : "")) : "";
         });
         return obj;
       });
@@ -1299,42 +1952,59 @@
 
     async function cargarDatosIniciales() {
       const scriptUrl = getAppsScriptUrl();
-      const syncEl = document.getElementById("syncStatus");
+      const cacheProd = JSON.parse(localStorage.getItem("msa_productos") || "[]");
+      const cacheVentas = JSON.parse(localStorage.getItem("msa_ventas") || "[]");
+      const cacheMovs = JSON.parse(localStorage.getItem("msa_movimientos") || "[]");
 
       try {
         if (scriptUrl) {
           const res = await fetch(`${scriptUrl}?action=syncAll`);
           const data = await res.json();
           if (data.ok) {
-            productos = normalizarProductos(data.productos);
-            usuarios = data.usuarios && data.usuarios.length ? data.usuarios : USUARIOS_RESPALDO;
-            ventas = data.ventas || [];
+            productos = fusionarProductosConCache(normalizarProductos(data.productos), cacheProd);
+            usuarios = combinarUsuariosConRespaldo(data.usuarios);
+            ventas = fusionarVentasConCache(normalizarVentas(data.ventas || []), cacheVentas);
+            movimientos = (data.movimientos && data.movimientos.length) ? data.movimientos : cacheMovs;
             actualizarEstadoSync(true, "Conectado (Lectura/Escritura)");
             guardarCacheLocal();
+            actualizarIndicadorVencimientos();
             return;
           }
         }
 
-        // Lectura directa desde la Google Sheet compartida (hojas Productos, Usuarios, Ventas)
-        const [rawProd, rawUsers, rawVentas] = await Promise.all([
+        const [rawProd, rawUsers, rawVentas, rawMovs] = await Promise.all([
           leerHojaPublicaGviz("Productos").catch(() => []),
           leerHojaPublicaGviz("Usuarios").catch(() => []),
-          leerHojaPublicaGviz("Ventas").catch(() => [])
+          leerHojaPublicaGviz("Ventas").catch(() => []),
+          leerHojaPublicaGviz("Movimientos").catch(() => [])
         ]);
 
-        if (rawProd.length > 0) productos = normalizarProductos(rawProd);
-        usuarios = rawUsers.length > 0 ? rawUsers : USUARIOS_RESPALDO;
-        ventas = rawVentas;
+        productos = rawProd.length > 0 ? fusionarProductosConCache(normalizarProductos(rawProd), cacheProd) : cacheProd;
+        usuarios = combinarUsuariosConRespaldo(rawUsers);
+        ventas = rawVentas.length > 0 ? fusionarVentasConCache(normalizarVentas(rawVentas), cacheVentas) : cacheVentas;
+        movimientos = rawMovs.length > 0 ? rawMovs : cacheMovs;
 
         guardarCacheLocal();
-        actualizarEstadoSync(Boolean(scriptUrl), scriptUrl ? "Conectado" : "Solo Lectura (Falta URL Script)");
+        actualizarEstadoSync(Boolean(scriptUrl), scriptUrl ? "Conectado" : "Solo Lectura");
       } catch (err) {
         console.error("Error sincronizando con Google Sheet:", err);
-        productos = JSON.parse(localStorage.getItem("msa_productos") || "[]");
+        productos = cacheProd;
         usuarios = JSON.parse(localStorage.getItem("msa_usuarios") || JSON.stringify(USUARIOS_RESPALDO));
-        ventas = JSON.parse(localStorage.getItem("msa_ventas") || "[]");
+        ventas = cacheVentas;
+        movimientos = cacheMovs;
         actualizarEstadoSync(false, "Modo Caché Local");
       }
+
+      actualizarIndicadorVencimientos();
+    }
+
+    function combinarUsuariosConRespaldo(listaRemota) {
+      const mapa = new Map();
+      USUARIOS_RESPALDO.forEach(u => mapa.set(u.usuario.toLowerCase(), u));
+      (listaRemota || []).forEach(u => {
+        if (u.usuario) mapa.set(String(u.usuario).trim().toLowerCase(), u);
+      });
+      return Array.from(mapa.values());
     }
 
     function normalizarProductos(lista) {
@@ -1345,15 +2015,85 @@
           nombre: String(p.nombre || p.Nombre || "").trim(),
           marca: String(p.marca || p.Marca || "").trim(),
           categoria: String(p.Categoria || p.categoria || p.Categoría || "General").trim(),
+          ubicacion: String(p.ubicacion || p.Ubicacion || p.Ubicación || "").trim(),
+          fecha_vencimiento: formatearFechaISO(p.fecha_vencimiento || p.vencimiento || p.Vencimiento || ""),
           precio: Number(String(p.precio || p.Precio || 0).replace(/[^0-9.-]+/g, "")),
           stock: Number(p.stock || p.Stock || 0)
         }));
+    }
+
+    function fusionarProductosConCache(remotos, locales) {
+      const mapaLocal = new Map((locales || []).map(p => [p.codigo, p]));
+      const resultado = remotos.map(r => {
+        const loc = mapaLocal.get(r.codigo);
+        if (!loc) return r;
+        return {
+          ...r,
+          ubicacion: r.ubicacion || loc.ubicacion || "",
+          fecha_vencimiento: r.fecha_vencimiento || loc.fecha_vencimiento || ""
+        };
+      });
+      // Mantener productos locales creados recientemente si aún no aparecen en Sheet
+      locales.forEach(loc => {
+        if (!resultado.some(r => r.codigo === loc.codigo)) resultado.push(loc);
+      });
+      return resultado;
+    }
+
+    function normalizarVentas(lista) {
+      return (lista || []).map(v => ({
+        id_venta: String(v.id_venta || v.id || "").trim(),
+        fecha: String(v.fecha || "").trim(),
+        fecha_iso: v.fecha_iso || formatearFechaISO(v.fecha) || "",
+        hora: String(v.hora || "").trim(),
+        usuario: String(v.usuario || "").trim(),
+        metodo_pago: String(v.metodo_pago || v.metodo || "Efectivo").trim(),
+        total: Number(String(v.total || 0).replace(/[^0-9.-]+/g, "")),
+        recibido: Number(v.recibido || v.total || 0),
+        cambio: Number(v.cambio || 0),
+        estado: String(v.estado || "Completada"),
+        monto_devuelto: Number(v.monto_devuelto || 0),
+        detalle_items: String(v.detalle_items || ""),
+        items: Array.isArray(v.items) ? v.items : parsearItemsDesdeDetalle(v.detalle_items)
+      }));
+    }
+
+    function fusionarVentasConCache(remotas, locales) {
+      const mapaLocal = new Map((locales || []).map(v => [v.id_venta, v]));
+      const resultado = remotas.map(r => {
+        const loc = mapaLocal.get(r.id_venta);
+        return loc ? { ...r, ...loc } : r;
+      });
+      locales.forEach(loc => {
+        if (!resultado.some(r => r.id_venta === loc.id_venta)) resultado.unshift(loc);
+      });
+      return resultado;
+    }
+
+    function parsearItemsDesdeDetalle(detalle) {
+      if (!detalle) return [];
+      return String(detalle).split("|").map(part => {
+        const m = part.trim().match(/^(\d+)x\s+(.+?)\s+\(\$([\d.]+)\)$/);
+        if (!m) return null;
+        const cantidad = Number(m[1]);
+        const nombre = m[2].trim();
+        const subtotal = Number(m[3]);
+        const prod = productos.find(p => p.nombre.toLowerCase() === nombre.toLowerCase());
+        return {
+          codigo: prod ? prod.codigo : "",
+          nombre,
+          cantidad,
+          precio: cantidad > 0 ? Number((subtotal / cantidad).toFixed(2)) : subtotal,
+          devuelto: 0
+        };
+      }).filter(Boolean);
     }
 
     function guardarCacheLocal() {
       localStorage.setItem("msa_productos", JSON.stringify(productos));
       localStorage.setItem("msa_usuarios", JSON.stringify(usuarios));
       localStorage.setItem("msa_ventas", JSON.stringify(ventas));
+      localStorage.setItem("msa_movimientos", JSON.stringify(movimientos));
     }
 
     function actualizarEstadoSync(escrituraActiva, texto) {
@@ -1366,19 +2106,21 @@
 
     async function enviarAppsScript(payload) {
       const scriptUrl = getAppsScriptUrl();
-      if (!scriptUrl) {
-        alert("Aviso: Aún no has configurado la URL de Google Apps Script en el Login. Se guardará en caché local hasta que configures la URL.");
-        return { ok: false, localOnly: true };
+      if (!scriptUrl) return { ok: false, localOnly: true };
+      try {
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      } catch (err) {
+        console.warn("Sincronización diferida en caché local:", err);
+        return { ok: false, error: err.message };
       }
-      const res = await fetch(scriptUrl, {
-        method: "POST",
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
     }
 
     /* =====================================
-       PROCESO DE LOGIN Y SESIÓN
+       LOGIN, SESIÓN Y PERMISOS POR ROL
        ===================================== */
     async function iniciarSesion(e) {
       e.preventDefault();
@@ -1389,11 +2131,9 @@
 
       errBox.style.display = "none";
       btn.disabled = true;
-      btn.textContent = "Verificando en Google Sheet...";
+      btn.textContent = "Verificando perfil...";
 
-      if (usuarios.length === 0) {
-        await cargarDatosIniciales();
-      }
+      if (usuarios.length === 0) await cargarDatosIniciales();
 
       const encontrado = usuarios.find(u =>
         String(u.usuario || "").trim().toLowerCase() === userVal &&
@@ -1412,7 +2152,7 @@
       usuarioActual = {
         usuario: String(encontrado.usuario).trim(),
         nombre: String(encontrado.nombre || encontrado.usuario).trim(),
-        rol: String(encontrado.rol || "Cajero").trim()
+        rol: String(encontrado.rol || "Ventas Bodega").trim()
       };
 
       sessionStorage.setItem("msa_sesion_usuario", JSON.stringify(usuarioActual));
@@ -1420,14 +2160,33 @@
     }
 
     function activarInterfazUsuario() {
+      const perms = obtenerPermisosRol(usuarioActual.rol);
+
       document.getElementById("loginScreen").style.display = "none";
       document.getElementById("appContainer").style.display = "flex";
-      document.getElementById("usuarioActivoLabel").textContent = `${usuarioActual.nombre} (${usuarioActual.usuario})`;
+      document.getElementById("usuarioActivoLabel").textContent = `${usuarioActual.nombre} · ${perms.nombreRol}`;
+      document.getElementById("rolSubtitulo").textContent = `Perfil: ${perms.nombreRol}`;
+
+      // Mostrar/ocultar pestañas según el perfil
+      ["ventas", "inventario", "movimientos", "cierre"].forEach(vistaId => {
+        const navBtn = document.getElementById("nav-" + vistaId);
+        if (navBtn) {
+          navBtn.classList.toggle("oculto-rol", !perms.vistas.includes(vistaId));
+        }
+      });
+
+      // Ocultar formulario si no puede editar (por seguridad adicional)
+      const formCard = document.getElementById("cardFormularioProducto");
+      if (formCard) formCard.style.display = perms.puedeEditarDetalles ? "block" : "none";
 
       poblarFiltroUsuarios();
+      actualizarDatalistsProductos();
+      actualizarIndicadorVencimientos();
       renderInventario();
+      renderMovimientos();
       renderCarrito();
       renderCierre();
+      mostrarVista(perms.vistaInicial);
       lucide.createIcons();
     }
 
@@ -1444,14 +2203,18 @@
     async function sincronizarDesdeSheets() {
       await cargarDatosIniciales();
       poblarFiltroUsuarios();
+      actualizarDatalistsProductos();
       renderInventario();
+      renderMovimientos();
       renderCierre();
     }
 
-    /* =====================================
-       NAVEGACIÓN
-       ===================================== */
     function mostrarVista(id) {
+      const perms = obtenerPermisosRol(usuarioActual?.rol);
+      if (!perms.vistas.includes(id)) {
+        alert("Tu perfil no tiene acceso a esta sección.");
+        return;
+      }
       document.querySelectorAll(".vista").forEach(v => v.classList.remove("activa"));
       document.getElementById(id).classList.add("activa");
 
@@ -1460,14 +2223,198 @@
       if (btnActivo) btnActivo.classList.add("nav-activo");
     }
 
+    function actualizarDatalistsProductos() {
+      const dlPos = document.getElementById("listaProductosPOS");
+      const dlMov = document.getElementById("listaProductosMov");
+      const opciones = productos.map(p =>
+        `<option value="${p.codigo}">${p.nombre} | Stock: ${p.stock} | Ubic: ${p.ubicacion || "N/A"}</option>`
+      ).join("");
+      if (dlPos) dlPos.innerHTML = opciones;
+      if (dlMov) dlMov.innerHTML = opciones;
+    }
+
     /* =====================================
-       INVENTARIO (HOJA: PRODUCTOS)
+       KARDEX: ENTRADAS Y SALIDAS DE PRODUCTOS
+       ===================================== */
+    async function registrarMovimientoInterno({ tipo, motivo, codigo, nombre, ubicacion, cantidad, stockAnterior, stockNuevo, referencia = "-" }) {
+      const ahora = new Date();
+      const fechaStr = ahora.toLocaleDateString("es-SV", { year: "numeric", month: "2-digit", day: "2-digit" });
+      const horaStr = ahora.toLocaleTimeString("es-SV", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+
+      const mov = {
+        id_movimiento: "MOV-" + ahora.getTime() + "-" + Math.floor(Math.random() * 100),
+        fecha: fechaStr,
+        hora: horaStr,
+        tipo, // "ENTRADA" | "SALIDA"
+        motivo,
+        codigo,
+        nombre,
+        ubicacion: ubicacion || "-",
+        cantidad: Number(cantidad),
+        stock_anterior: Number(stockAnterior),
+        stock_nuevo: Number(stockNuevo),
+        usuario: usuarioActual ? `${usuarioActual.usuario} (${usuarioActual.rol})` : "sistema",
+        referencia
+      };
+
+      movimientos.unshift(mov);
+      guardarCacheLocal();
+      renderMovimientos();
+
+      await enviarAppsScript({
+        action: "registrarMovimiento",
+        movimiento: mov
+      });
+    }
+
+    async function registrarMovimientoManual() {
+      const codigo = document.getElementById("movCodigoProducto").value.trim();
+      const tipo = document.getElementById("movTipo").value;
+      const cantidad = Number(document.getElementById("movCantidad").value || 0);
+      const motivo = document.getElementById("movMotivo").value.trim() || (tipo === "ENTRADA" ? "Ingreso Bodega" : "Ajuste / Salida Bodega");
+
+      if (!codigo || cantidad <= 0) {
+        alert("Selecciona un producto válido e ingresa una cantidad mayor a 0.");
+        return;
+      }
+
+      const prod = productos.find(p => p.codigo === codigo);
+      if (!prod) {
+        alert("Código de producto no encontrado en inventario.");
+        return;
+      }
+
+      if (tipo === "SALIDA" && cantidad > prod.stock) {
+        alert(`No puedes dar salida a ${cantidad} unidades; el stock actual es ${prod.stock}.`);
+        return;
+      }
+
+      const stockAnterior = prod.stock;
+      const stockNuevo = tipo === "ENTRADA" ? (stockAnterior + cantidad) : (stockAnterior - cantidad);
+      prod.stock = stockNuevo;
+
+      guardarCacheLocal();
+      renderInventario();
+      actualizarDatalistsProductos();
+      actualizarIndicadorVencimientos();
+
+      await registrarMovimientoInterno({
+        tipo,
+        motivo,
+        codigo: prod.codigo,
+        nombre: prod.nombre,
+        ubicacion: prod.ubicacion,
+        cantidad,
+        stockAnterior,
+        stockNuevo,
+        referencia: "Manual Bodega"
+      });
+
+      await enviarAppsScript({ action: "guardarProducto", producto: prod });
+
+      document.getElementById("movCodigoProducto").value = "";
+      document.getElementById("movCantidad").value = "";
+      document.getElementById("movMotivo").value = "";
+      alert(`Movimiento de ${tipo} registrado correctamente.`);
+    }
+
+    function renderMovimientos() {
+      const tabla = document.getElementById("tablaMovimientos");
+      const kpiBox = document.getElementById("kpiMovimientos");
+      if (!tabla) return;
+
+      const filtroTipo = document.getElementById("filtroTipoMovimiento")?.value || "TODOS";
+      const texto = (document.getElementById("buscarMovimiento")?.value || "").toLowerCase().trim();
+
+      const filtrados = movimientos.filter(m => {
+        const okTipo = filtroTipo === "TODOS" || m.tipo === filtroTipo;
+        const okTexto = !texto ||
+          String(m.codigo || "").toLowerCase().includes(texto) ||
+          String(m.nombre || "").toLowerCase().includes(texto) ||
+          String(m.motivo || "").toLowerCase().includes(texto) ||
+          String(m.usuario || "").toLowerCase().includes(texto);
+        return okTipo && okTexto;
+      });
+
+      let totalEntradas = 0;
+      let totalSalidas = 0;
+      filtrados.forEach(m => {
+        if (m.tipo === "ENTRADA") totalEntradas += Number(m.cantidad || 0);
+        else totalSalidas += Number(m.cantidad || 0);
+      });
+
+      if (kpiBox) {
+        kpiBox.innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-icon green"><i data-lucide="arrow-down-circle"></i></div>
+            <div class="kpi-info">
+              <span>Unidades Ingresadas (Entradas)</span>
+              <strong>+${totalEntradas}</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon red"><i data-lucide="arrow-up-circle"></i></div>
+            <div class="kpi-info">
+              <span>Unidades Retiradas (Salidas)</span>
+              <strong>-${totalSalidas}</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon pink"><i data-lucide="list-checks"></i></div>
+            <div class="kpi-info">
+              <span>Total Movimientos</span>
+              <strong>${filtrados.length}</strong>
+            </div>
+          </div>
+        `;
+      }
+
+      tabla.innerHTML = "";
+      if (filtrados.length === 0) {
+        tabla.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:28px; color:var(--texto-secundario);">No hay movimientos registrados.</td></tr>`;
+        lucide.createIcons();
+        return;
+      }
+
+      filtrados.forEach(m => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="code-pill">${m.id_movimiento || "-"}</span></td>
+          <td>${m.fecha || "-"} <small style="color:var(--texto-secundario);">${m.hora || ""}</small></td>
+          <td><span class="badge ${m.tipo === "ENTRADA" ? "badge-entrada" : "badge-salida"}">${m.tipo}</span></td>
+          <td><strong>${m.motivo || "-"}</strong></td>
+          <td><span class="code-pill">${m.codigo || "-"}</span></td>
+          <td>${m.nombre || "-"}</td>
+          <td>${m.ubicacion || "-"}</td>
+          <td><strong>${m.tipo === "ENTRADA" ? "+" : "-"}${m.cantidad}</strong></td>
+          <td>${m.stock_anterior} → <strong>${m.stock_nuevo}</strong></td>
+          <td><span class="badge badge-user">${m.usuario || "-"}</span></td>
+          <td><span class="code-pill">${m.referencia || "-"}</span></td>
+        `;
+        tabla.appendChild(tr);
+      });
+
+      lucide.createIcons();
+    }
+
+    function exportarMovimientosExcel() {
+      if (movimientos.length === 0) return alert("No hay movimientos para exportar.");
+      const ws = XLSX.utils.json_to_sheet(movimientos);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Entradas_Salidas");
+      XLSX.writeFile(wb, "kardex_entradas_salidas.xlsx");
+    }
+
+    /* =====================================
+       INVENTARIO (PRODUCTOS, UBICACIÓN Y VENCIMIENTO)
        ===================================== */
     async function guardarProducto() {
       const codigo = document.getElementById("codigoProducto").value.trim();
       const nombre = document.getElementById("nombreProducto").value.trim();
       const marca = document.getElementById("marcaProducto").value.trim();
       const categoria = document.getElementById("categoriaProducto").value.trim() || "General";
+      const ubicacion = document.getElementById("ubicacionProducto").value.trim();
+      const fecha_vencimiento = document.getElementById("vencimientoProducto").value;
       const precio = Number(document.getElementById("precioProducto").value || 0);
       const stock = Number(document.getElementById("stockProducto").value || 0);
 
@@ -1479,17 +2426,39 @@
       const btn = document.getElementById("btnGuardarProducto");
       btn.disabled = true;
 
-      const prodObj = { codigo, nombre, marca, categoria, precio, stock };
+      const prodObj = { codigo, nombre, marca, categoria, ubicacion, fecha_vencimiento, precio, stock };
       const idx = productos.findIndex(p => p.codigo === codigo);
+      let diffStock = 0;
+      let stockAnterior = 0;
+
       if (idx !== -1) {
+        stockAnterior = productos[idx].stock;
+        diffStock = stock - stockAnterior;
         productos[idx] = prodObj;
       } else {
+        diffStock = stock;
         productos.push(prodObj);
       }
 
       guardarCacheLocal();
       renderInventario();
+      actualizarDatalistsProductos();
+      actualizarIndicadorVencimientos();
       limpiarFormulario();
+
+      if (diffStock !== 0) {
+        await registrarMovimientoInterno({
+          tipo: diffStock > 0 ? "ENTRADA" : "SALIDA",
+          motivo: idx === -1 ? "Alta Producto Nuevo" : "Actualización Stock Bodega",
+          codigo: prodObj.codigo,
+          nombre: prodObj.nombre,
+          ubicacion: prodObj.ubicacion,
+          cantidad: Math.abs(diffStock),
+          stockAnterior,
+          stockNuevo: stock,
+          referencia: "Inventario"
+        });
+      }
 
       await enviarAppsScript({
         action: "guardarProducto",
@@ -1499,21 +2468,46 @@
       btn.disabled = false;
     }
 
+    function editarProductoEnFormulario(codigo) {
+      const p = productos.find(item => item.codigo === codigo);
+      if (!p) return;
+      document.getElementById("codigoProducto").value = p.codigo;
+      document.getElementById("nombreProducto").value = p.nombre;
+      document.getElementById("marcaProducto").value = p.marca || "";
+      document.getElementById("categoriaProducto").value = p.categoria || "";
+      document.getElementById("ubicacionProducto").value = p.ubicacion || "";
+      document.getElementById("vencimientoProducto").value = p.fecha_vencimiento || "";
+      document.getElementById("precioProducto").value = p.precio;
+      document.getElementById("stockProducto").value = p.stock;
+      document.getElementById("tituloFormProducto").textContent = `Editando: ${p.nombre} (${p.codigo})`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function limpiarFormulario() {
       document.getElementById("codigoProducto").value = "";
       document.getElementById("nombreProducto").value = "";
       document.getElementById("marcaProducto").value = "";
       document.getElementById("categoriaProducto").value = "";
+      document.getElementById("ubicacionProducto").value = "";
+      document.getElementById("vencimientoProducto").value = "";
       document.getElementById("precioProducto").value = "";
       document.getElementById("stockProducto").value = "";
+      document.getElementById("tituloFormProducto").textContent = "Registrar o Actualizar Detalles del Producto";
     }
 
     async function eliminarProducto(codigo) {
-      if (!confirm("¿Eliminar este producto de la hoja Productos?")) return;
+      const perms = obtenerPermisosRol(usuarioActual?.rol);
+      if (!perms.puedeEliminarProducto) {
+        alert("Solo el perfil Administrador puede eliminar productos del catálogo.");
+        return;
+      }
+      if (!confirm("¿Eliminar este producto del inventario?")) return;
 
       productos = productos.filter(p => p.codigo !== codigo);
       guardarCacheLocal();
       renderInventario();
+      actualizarDatalistsProductos();
+      actualizarIndicadorVencimientos();
 
       await enviarAppsScript({
         action: "eliminarProducto",
@@ -1525,33 +2519,68 @@
       const tabla = document.getElementById("tablaInventario");
       if (!tabla) return;
 
+      const perms = obtenerPermisosRol(usuarioActual?.rol);
       const filtro = (document.getElementById("buscarInventario")?.value || "").toLowerCase().trim();
+      const soloVencer = document.getElementById("filtroSoloVencimiento")?.checked || false;
       tabla.innerHTML = "";
 
-      const filtrados = productos.filter(p =>
-        !filtro ||
-        p.codigo.toLowerCase().includes(filtro) ||
-        p.nombre.toLowerCase().includes(filtro) ||
-        p.marca.toLowerCase().includes(filtro) ||
-        p.categoria.toLowerCase().includes(filtro)
-      );
+      const filtrados = productos.filter(p => {
+        const matchTexto = !filtro ||
+          p.codigo.toLowerCase().includes(filtro) ||
+          p.nombre.toLowerCase().includes(filtro) ||
+          (p.marca || "").toLowerCase().includes(filtro) ||
+          (p.ubicacion || "").toLowerCase().includes(filtro) ||
+          (p.categoria || "").toLowerCase().includes(filtro);
+
+        if (!matchTexto) return false;
+        if (soloVencer) {
+          const info = evaluarVencimiento(p.fecha_vencimiento);
+          return info.estado === "vencido" || info.estado === "proximo";
+        }
+        return true;
+      });
+
+      if (filtrados.length === 0) {
+        tabla.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:28px; color:var(--texto-secundario);">No se encontraron productos para el filtro actual.</td></tr>`;
+        lucide.createIcons();
+        return;
+      }
 
       filtrados.forEach(p => {
+        const infoVenc = evaluarVencimiento(p.fecha_vencimiento);
         const fila = document.createElement("tr");
-        if (p.stock < 5) fila.classList.add("stock-bajo");
+        if (infoVenc.estado === "vencido") fila.classList.add("fila-vencida");
+        else if (p.stock < 5) fila.classList.add("stock-bajo");
+
+        let badgeVenc = `<span class="badge" style="background:var(--fondo); color:var(--texto-secundario);">Sin fecha</span>`;
+        if (infoVenc.estado === "vencido") badgeVenc = `<span class="badge badge-low">${infoVenc.texto}</span>`;
+        else if (infoVenc.estado === "proximo") badgeVenc = `<span class="badge badge-warn">${infoVenc.texto}</span>`;
+        else if (infoVenc.estado === "vigente") badgeVenc = `<span class="badge badge-ok">${infoVenc.texto}</span>`;
 
         fila.innerHTML = `
           <td><span class="code-pill">${p.codigo}</span></td>
-          <td><strong>${p.nombre}</strong></td>
-          <td>${p.marca || "-"}</td>
-          <td><span class="badge badge-cat">${p.categoria || "Sin categoría"}</span></td>
+          <td>
+            <strong>${p.nombre}</strong>
+            <div style="font-size:11px; color:var(--texto-secundario);">${p.marca || "Sin marca"}</div>
+          </td>
+          <td><span class="badge badge-cat">${p.categoria || "General"}</span></td>
+          <td>
+            <span style="display:inline-flex; align-items:center; gap:4px; font-weight:600; color:var(--texto-principal);">
+              <i data-lucide="map-pin" width="13" height="13" style="color:var(--rosa-intenso);"></i>
+              ${p.ubicacion || "Sin asignar"}
+            </span>
+          </td>
+          <td>
+            <div style="font-weight:600; font-size:12px;">${p.fecha_vencimiento || "-"}</div>
+            ${badgeVenc}
+          </td>
           <td><strong>$${Number(p.precio).toFixed(2)}</strong></td>
           <td>
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:6px;">
               <strong>${p.stock}</strong>
               ${p.stock < 5
-                ? '<span class="badge badge-low">Stock Bajo</span>'
-                : '<span class="badge badge-ok">Óptimo</span>'}
+                ? '<span class="badge badge-low">Bajo</span>'
+                : '<span class="badge badge-ok">OK</span>'}
             </div>
           </td>
           <td>
@@ -1562,10 +2591,13 @@
           </td>
           <td>
             <div class="acciones">
-              <button class="btn btn-danger btn-sm" onclick="eliminarProducto('${p.codigo}')">
-                <i data-lucide="trash-2" width="14" height="14"></i>
-                Eliminar
+              <button class="btn btn-outline btn-sm" onclick="editarProductoEnFormulario('${p.codigo}')" title="Editar detalles / ubicación / vencimiento">
+                <i data-lucide="pencil" width="14" height="14"></i>
               </button>
+              ${perms.puedeEliminarProducto ? `
+              <button class="btn btn-danger btn-sm" onclick="eliminarProducto('${p.codigo}')" title="Eliminar producto">
+                <i data-lucide="trash-2" width="14" height="14"></i>
+              </button>` : ""}
             </div>
           </td>
         `;
@@ -1575,8 +2607,16 @@
       lucide.createIcons();
     }
 
+    function exportarInventarioExcel() {
+      if (productos.length === 0) return alert("Inventario vacío.");
+      const ws = XLSX.utils.json_to_sheet(productos);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Inventario");
+      XLSX.writeFile(wb, "inventario_bodega.xlsx");
+    }
+
     /* =====================================
-       POS Y REGISTRO DE VENTAS POR USUARIO
+       POS, COBRO, TICKET Y VUELTO
        ===================================== */
     function agregarPorCodigo() {
       const codigo = document.getElementById("codigoVenta").value.trim();
@@ -1593,6 +2633,13 @@
         return;
       }
 
+      const infoVenc = evaluarVencimiento(producto.fecha_vencimiento);
+      if (infoVenc.estado === "vencido") {
+        if (!confirm(`¡ATENCIÓN! El producto "${producto.nombre}" está VENCIDO (${producto.fecha_vencimiento}). ¿Deseas agregarlo de todas formas?`)) {
+          return;
+        }
+      }
+
       const existe = carrito.find(p => p.codigo === codigo);
       if (existe) {
         if (existe.cantidad >= producto.stock) {
@@ -1605,6 +2652,8 @@
           codigo: producto.codigo,
           nombre: producto.nombre,
           categoria: producto.categoria,
+          ubicacion: producto.ubicacion,
+          fecha_vencimiento: producto.fecha_vencimiento,
           precio: producto.precio,
           cantidad: 1
         });
@@ -1616,6 +2665,7 @@
 
     function renderCarrito() {
       const tabla = document.getElementById("tablaCarrito");
+      if (!tabla) return;
       tabla.innerHTML = "";
 
       if (carrito.length === 0) {
@@ -1636,12 +2686,20 @@
       carrito.forEach(item => {
         const subtotal = item.precio * item.cantidad;
         total += subtotal;
+        const infoVenc = evaluarVencimiento(item.fecha_vencimiento);
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><span class="code-pill">${item.codigo}</span></td>
-          <td><strong>${item.nombre}</strong></td>
-          <td><span class="badge badge-cat">${item.categoria || "Sin categoría"}</span></td>
+          <td>
+            <strong>${item.nombre}</strong>
+            <div style="font-size:11px; color:var(--texto-secundario);">
+              Ubic: ${item.ubicacion || "General"}
+              ${infoVenc.estado === "proximo" ? `· <span style="color:var(--alerta); font-weight:700;">${infoVenc.texto}</span>` : ""}
+              ${infoVenc.estado === "vencido" ? `· <span style="color:var(--peligro); font-weight:700;">${infoVenc.texto}</span>` : ""}
+            </div>
+          </td>
+          <td><span class="badge badge-cat">${item.categoria || "General"}</span></td>
           <td>
             <input
               type="number"
@@ -1677,10 +2735,20 @@
 
       cantidad = Number(cantidad);
       if (cantidad < 1) cantidad = 1;
-      if (cantidad > producto.stock) cantidad = producto.stock;
+      if (producto && cantidad > producto.stock) cantidad = producto.stock;
 
       item.cantidad = cantidad;
       renderCarrito();
+    }
+
+    function gestionarMetodoPago() {
+      const metodo = document.getElementById("metodoPago").value;
+      const inputRecibido = document.getElementById("montoRecibido");
+      const total = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+      if (metodo === "Tarjeta" && total > 0) {
+        inputRecibido.value = total.toFixed(2);
+      }
+      calcularCambio();
     }
 
     function calcularCambio() {
@@ -1698,33 +2766,68 @@
         return;
       }
 
+      const total = Number(carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0).toFixed(2));
+      const metodo = document.getElementById("metodoPago").value;
+      const recibidoRaw = document.getElementById("montoRecibido").value.trim();
+      let recibido = recibidoRaw === "" ? total : Number(recibidoRaw);
+
+      if (metodo === "Efectivo" && recibido < total) {
+        alert(`El monto recibido ($${recibido.toFixed(2)}) es menor al total de la venta ($${total.toFixed(2)}).`);
+        return;
+      }
+
+      if (metodo === "Tarjeta" && recibido < total) {
+        recibido = total;
+      }
+
+      const cambio = Number(Math.max(0, recibido - total).toFixed(2));
+
       const btn = document.getElementById("btnFinalizarVenta");
       btn.disabled = true;
-      btn.textContent = "Registrando en Google Sheet...";
+      btn.textContent = "Emitiendo Ticket...";
 
       const ahora = new Date();
       const fechaStr = ahora.toLocaleDateString("es-SV", { year: "numeric", month: "2-digit", day: "2-digit" });
+      const fechaISO = `${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, "0")}-${String(ahora.getDate()).padStart(2, "0")}`;
       const horaStr = ahora.toLocaleTimeString("es-SV", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
       const idVenta = "V-" + ahora.getTime();
-      const total = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
-      const metodo = document.getElementById("metodoPago").value;
       const detalleTexto = carrito.map(i => `${i.cantidad}x ${i.nombre} ($${(i.precio * i.cantidad).toFixed(2)})`).join(" | ");
 
-      // Descontar stock localmente
-      carrito.forEach(item => {
+      // Descontar stock y registrar salidas en Kardex
+      for (const item of carrito) {
         const producto = productos.find(p => p.codigo === item.codigo);
-        if (producto) producto.stock = Math.max(0, producto.stock - item.cantidad);
-      });
+        if (producto) {
+          const stockAnt = producto.stock;
+          const stockNew = Math.max(0, stockAnt - item.cantidad);
+          producto.stock = stockNew;
+          await registrarMovimientoInterno({
+            tipo: "SALIDA",
+            motivo: "Venta POS",
+            codigo: producto.codigo,
+            nombre: producto.nombre,
+            ubicacion: producto.ubicacion,
+            cantidad: item.cantidad,
+            stockAnterior: stockAnt,
+            stockNuevo: stockNew,
+            referencia: idVenta
+          });
+        }
+      }
 
       const registroVenta = {
         id_venta: idVenta,
         fecha: fechaStr,
+        fecha_iso: fechaISO,
         hora: horaStr,
         usuario: usuarioActual ? usuarioActual.usuario : "desconocido",
         metodo_pago: metodo,
-        total: Number(total.toFixed(2)),
+        total: total,
+        recibido: Number(recibido.toFixed(2)),
+        cambio: cambio,
+        estado: "Completada",
+        monto_devuelto: 0,
         detalle_items: detalleTexto,
-        items: JSON.parse(JSON.stringify(carrito))
+        items: carrito.map(i => ({ ...i, devuelto: 0 }))
       };
 
       ventas.unshift(registroVenta);
@@ -1739,14 +2842,275 @@
       document.getElementById("montoRecibido").value = "";
       renderCarrito();
       renderInventario();
+      actualizarDatalistsProductos();
+      actualizarIndicadorVencimientos();
       poblarFiltroUsuarios();
       renderCierre();
 
       btn.disabled = false;
-      btn.innerHTML = '<i data-lucide="check-circle-2" width="20" height="20"></i> Finalizar y Guardar en Sheet';
+      btn.innerHTML = '<i data-lucide="receipt" width="20" height="20"></i> Finalizar Venta y Emitir Ticket';
       lucide.createIcons();
 
-      alert(`Venta ${idVenta} registrada por ${registroVenta.usuario} (${fechaStr} ${horaStr})`);
+      // Emitir y mostrar ticket inmediatamente
+      mostrarTicketModal(registroVenta);
+    }
+
+    /* =====================================
+       EMISIÓN E IMPRESIÓN DE TICKET
+       ===================================== */
+    function mostrarTicketModal(venta) {
+      const box = document.getElementById("ticketContenido");
+      const items = (venta.items && venta.items.length) ? venta.items : parsearItemsDesdeDetalle(venta.detalle_items);
+      const total = Number(venta.total || 0);
+      const recibido = Number(venta.recibido !== undefined ? venta.recibido : total);
+      const vuelto = Number(venta.cambio !== undefined ? venta.cambio : Math.max(0, recibido - total));
+
+      const filasItems = items.map(it => {
+        const sub = Number(it.precio || 0) * Number(it.cantidad || 1);
+        return `
+          <tr>
+            <td>${it.cantidad}x ${it.nombre}</td>
+            <td style="text-align:right;">$${Number(it.precio || 0).toFixed(2)}</td>
+            <td style="text-align:right;">$${sub.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="ticket-center">
+          <strong style="font-size:16px;">MINI SUPER BUEN AMIGO</strong><br>
+          <span>Comprobante de Venta / Ticket</span><br>
+          <span>Factura: ${venta.id_venta}</span>
+        </div>
+        <div class="ticket-divider"></div>
+        <div class="ticket-row"><span>Fecha: ${venta.fecha}</span><span>Hora: ${venta.hora}</span></div>
+        <div class="ticket-row"><span>Cajero: ${venta.usuario}</span><span>Pago: ${venta.metodo_pago}</span></div>
+        ${venta.estado && venta.estado !== "Completada" ? `<div style="margin-top:4px; font-weight:bold; color:#DC2626;">ESTADO: ${venta.estado.toUpperCase()}</div>` : ""}
+        <div class="ticket-divider"></div>
+        <table class="ticket-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Cant / Artículo</th>
+              <th style="text-align:right;">P.U.</th>
+              <th style="text-align:right;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filasItems || `<tr><td colspan="3">${venta.detalle_items}</td></tr>`}
+          </tbody>
+        </table>
+        <div class="ticket-divider"></div>
+        <div class="ticket-row ticket-total-row">
+          <span>TOTAL VENTA:</span>
+          <span>$${total.toFixed(2)}</span>
+        </div>
+        <div class="ticket-row">
+          <span>RECIBIDO (${venta.metodo_pago}):</span>
+          <span>$${recibido.toFixed(2)}</span>
+        </div>
+        <div class="ticket-row ticket-total-row" style="margin-top:4px;">
+          <span>VUELTO / CAMBIO:</span>
+          <span>$${vuelto.toFixed(2)}</span>
+        </div>
+        ${Number(venta.monto_devuelto || 0) > 0 ? `
+          <div class="ticket-divider"></div>
+          <div class="ticket-row" style="color:#DC2626; font-weight:bold;">
+            <span>MONTO DEVUELTO:</span>
+            <span>-$${Number(venta.monto_devuelto).toFixed(2)}</span>
+          </div>
+        ` : ""}
+        <div class="ticket-divider"></div>
+        <div class="ticket-center">
+          <strong>¡Gracias por su compra!</strong><br>
+          <small>Conserve este ticket para cambios o devoluciones</small>
+        </div>
+      `;
+
+      document.getElementById("ticketModal").classList.add("abierto");
+      lucide.createIcons();
+    }
+
+    function verTicketPorId(idVenta) {
+      const venta = ventas.find(v => v.id_venta === idVenta);
+      if (venta) mostrarTicketModal(venta);
+    }
+
+    function cerrarTicketModal() {
+      document.getElementById("ticketModal").classList.remove("abierto");
+    }
+
+    function imprimirTicket() {
+      document.body.classList.add("printing-ticket");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-ticket"), 300);
+    }
+
+    /* =====================================
+       DEVOLUCIÓN DE COMPRA Y RETORNO A INVENTARIO
+       ===================================== */
+    function abrirModalDevolucion(idVenta) {
+      const perms = obtenerPermisosRol(usuarioActual?.rol);
+      if (!perms.puedeDevolver) {
+        alert("No tienes permisos para procesar devoluciones.");
+        return;
+      }
+
+      const venta = ventas.find(v => v.id_venta === idVenta);
+      if (!venta) return;
+      if (venta.estado === "Devuelta") {
+        alert("Esta factura ya fue devuelta en su totalidad.");
+        return;
+      }
+
+      const items = (venta.items && venta.items.length) ? venta.items : parsearItemsDesdeDetalle(venta.detalle_items);
+      if (!items.length) {
+        alert("No se encontraron artículos detallados en esta venta.");
+        return;
+      }
+
+      venta.items = items;
+      ventaEnDevolucion = venta;
+
+      document.getElementById("devolucionInfoVenta").innerHTML = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <span><strong>Factura:</strong> ${venta.id_venta}</span>
+          <span><strong>Fecha:</strong> ${venta.fecha} ${venta.hora}</span>
+          <span><strong>Cajero:</strong> ${venta.usuario}</span>
+          <span><strong>Total Original:</strong> $${Number(venta.total).toFixed(2)}</span>
+        </div>
+      `;
+
+      const tbody = document.getElementById("tablaItemsDevolucion");
+      tbody.innerHTML = "";
+
+      items.forEach((it, idx) => {
+        const yaDev = Number(it.devuelto || 0);
+        const disponibleDevolver = Math.max(0, Number(it.cantidad) - yaDev);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <strong>${it.nombre}</strong>
+            <div style="font-size:11px; color:var(--texto-secundario);">Cód: ${it.codigo || "N/A"}</div>
+          </td>
+          <td>${it.cantidad}</td>
+          <td>${yaDev}</td>
+          <td>
+            <input type="number" class="qty-input dev-qty-input" data-idx="${idx}" min="0" max="${disponibleDevolver}" value="${disponibleDevolver}" oninput="recalcularTotalDevolucion()">
+          </td>
+          <td>$${Number(it.precio).toFixed(2)}</td>
+          <td><strong id="devSub-${idx}">$${(disponibleDevolver * Number(it.precio)).toFixed(2)}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("motivoDevolucion").value = "";
+      document.getElementById("retornarInventarioCheck").checked = true;
+      recalcularTotalDevolucion();
+      document.getElementById("devolucionModal").classList.add("abierto");
+      lucide.createIcons();
+    }
+
+    function recalcularTotalDevolucion() {
+      if (!ventaEnDevolucion) return;
+      let totalDev = 0;
+      document.querySelectorAll(".dev-qty-input").forEach(input => {
+        const idx = Number(input.dataset.idx);
+        const item = ventaEnDevolucion.items[idx];
+        const maxVal = Math.max(0, Number(item.cantidad) - Number(item.devuelto || 0));
+        let cant = Number(input.value || 0);
+        if (cant < 0) cant = 0;
+        if (cant > maxVal) {
+          cant = maxVal;
+          input.value = maxVal;
+        }
+        const sub = cant * Number(item.precio || 0);
+        totalDev += sub;
+        const subEl = document.getElementById(`devSub-${idx}`);
+        if (subEl) subEl.textContent = "$" + sub.toFixed(2);
+      });
+      document.getElementById("totalReembolsoDevolucion").textContent = "$" + totalDev.toFixed(2);
+    }
+
+    async function confirmarDevolucion() {
+      if (!ventaEnDevolucion) return;
+      const retornarStock = document.getElementById("retornarInventarioCheck").checked;
+      const motivo = document.getElementById("motivoDevolucion").value.trim() || "Devolución de compra";
+      const itemsDevueltos = [];
+      let montoNuevoDevuelto = 0;
+
+      document.querySelectorAll(".dev-qty-input").forEach(input => {
+        const idx = Number(input.dataset.idx);
+        const cant = Number(input.value || 0);
+        if (cant > 0) {
+          const item = ventaEnDevolucion.items[idx];
+          itemsDevueltos.push({ idx, item, cant });
+          montoNuevoDevuelto += cant * Number(item.precio || 0);
+        }
+      });
+
+      if (itemsDevueltos.length === 0) {
+        alert("Debes indicar al menos 1 unidad para devolver.");
+        return;
+      }
+
+      for (const entry of itemsDevueltos) {
+        entry.item.devuelto = Number(entry.item.devuelto || 0) + entry.cant;
+
+        if (retornarStock) {
+          const prod = productos.find(p =>
+            (entry.item.codigo && p.codigo === entry.item.codigo) ||
+            p.nombre.toLowerCase() === entry.item.nombre.toLowerCase()
+          );
+          if (prod) {
+            const stockAnt = prod.stock;
+            const stockNew = stockAnt + entry.cant;
+            prod.stock = stockNew;
+
+            await registrarMovimientoInterno({
+              tipo: "ENTRADA",
+              motivo: `Devolución de Compra (${motivo})`,
+              codigo: prod.codigo,
+              nombre: prod.nombre,
+              ubicacion: prod.ubicacion,
+              cantidad: entry.cant,
+              stockAnterior: stockAnt,
+              stockNuevo: stockNew,
+              referencia: ventaEnDevolucion.id_venta
+            });
+
+            await enviarAppsScript({ action: "guardarProducto", producto: prod });
+          }
+        }
+      }
+
+      ventaEnDevolucion.monto_devuelto = Number((Number(ventaEnDevolucion.monto_devuelto || 0) + montoNuevoDevuelto).toFixed(2));
+      const todoDevuelto = ventaEnDevolucion.items.every(it => Number(it.devuelto || 0) >= Number(it.cantidad));
+      ventaEnDevolucion.estado = todoDevuelto ? "Devuelta" : "Devolución Parcial";
+      ventaEnDevolucion.motivo_devolucion = motivo;
+
+      guardarCacheLocal();
+      renderInventario();
+      actualizarDatalistsProductos();
+      actualizarIndicadorVencimientos();
+      renderCierre();
+
+      await enviarAppsScript({
+        action: "registrarDevolucion",
+        id_venta: ventaEnDevolucion.id_venta,
+        monto_devuelto: montoNuevoDevuelto,
+        retornar_inventario: retornarStock,
+        motivo,
+        usuario: usuarioActual?.usuario || "sistema",
+        items: itemsDevueltos.map(e => ({ codigo: e.item.codigo, nombre: e.item.nombre, cantidad: e.cant }))
+      });
+
+      cerrarDevolucionModal();
+      alert(`Devolución procesada por $${montoNuevoDevuelto.toFixed(2)}. ${retornarStock ? "Las unidades retornaron al inventario y al Kardex." : ""}`);
+    }
+
+    function cerrarDevolucionModal() {
+      document.getElementById("devolucionModal").classList.remove("abierto");
+      ventaEnDevolucion = null;
     }
 
     /* =====================================
@@ -1814,7 +3178,7 @@
     }
 
     /* =====================================
-       IMPORTACIÓN EXCEL (CON CATEGORÍA CORREGIDA) & EXPORTACIÓN
+       IMPORTACIÓN EXCEL & EXPORTACIÓN
        ===================================== */
     document.addEventListener("change", function(e) {
       if (e.target.id !== "excelFile") return;
@@ -1828,31 +3192,48 @@
         const datos = XLSX.utils.sheet_to_json(hoja);
         const importados = [];
 
-        datos.forEach(p => {
+        for (const p of datos) {
           const codigo = String(p.codigo || p.Codigo || p.CODIGO || "").trim();
           const nombre = String(p.nombre || p.Nombre || p.NOMBRE || "").trim();
-          if (!codigo || !nombre) return;
+          if (!codigo || !nombre) continue;
 
           const prodObj = {
             codigo,
             nombre,
             marca: String(p.marca || p.Marca || p.MARCA || "").trim(),
             categoria: String(p.Categoria || p.categoria || p.CATEGORÍA || p.Categoría || "General").trim(),
+            ubicacion: String(p.ubicacion || p.Ubicacion || p.Ubicación || p.UBICACION || "").trim(),
+            fecha_vencimiento: formatearFechaISO(p.fecha_vencimiento || p.vencimiento || p.Vencimiento || ""),
             precio: Number(p.precio || p.Precio || p.PRECIO || 0),
             stock: Number(p.stock || p.Stock || p.STOCK || 0)
           };
 
           importados.push(prodObj);
           const idx = productos.findIndex(item => item.codigo === codigo);
-          if (idx !== -1) {
-            productos[idx] = prodObj;
-          } else {
-            productos.push(prodObj);
+          const stockAnt = idx !== -1 ? productos[idx].stock : 0;
+          if (idx !== -1) productos[idx] = prodObj;
+          else productos.push(prodObj);
+
+          const diff = prodObj.stock - stockAnt;
+          if (diff !== 0) {
+            await registrarMovimientoInterno({
+              tipo: diff > 0 ? "ENTRADA" : "SALIDA",
+              motivo: "Importación Excel",
+              codigo: prodObj.codigo,
+              nombre: prodObj.nombre,
+              ubicacion: prodObj.ubicacion,
+              cantidad: Math.abs(diff),
+              stockAnterior: stockAnt,
+              stockNuevo: prodObj.stock,
+              referencia: "Excel"
+            });
           }
-        });
+        }
 
         guardarCacheLocal();
         renderInventario();
+        actualizarDatalistsProductos();
+        actualizarIndicadorVencimientos();
         e.target.value = "";
 
         await enviarAppsScript({
@@ -1860,7 +3241,7 @@
           productos: importados
         });
 
-        alert(`Se procesaron ${importados.length} productos con sus categorías.`);
+        alert(`Se procesaron ${importados.length} productos con sus detalles.`);
       };
       reader.readAsBinaryString(archivo);
     });
@@ -1884,7 +3265,7 @@
     }
 
     /* =====================================
-       CIERRE DE CAJA Y REPORTE POR USUARIO
+       REPORTE DE FACTURACIÓN Y CIERRE DE CAJA
        ===================================== */
     function poblarFiltroUsuarios() {
       const select = document.getElementById("filtroUsuarioVentas");
@@ -1903,78 +3284,167 @@
       if ([...setUsuarios, "TODOS"].includes(valorPrevio)) select.value = valorPrevio;
     }
 
+    function limpiarFiltrosFacturacion() {
+      document.getElementById("filtroFechaDesde").value = "";
+      document.getElementById("filtroFechaHasta").value = "";
+      document.getElementById("filtroUsuarioVentas").value = "TODOS";
+      document.getElementById("filtroMetodoVentas").value = "TODOS";
+      document.getElementById("filtroEstadoVentas").value = "TODOS";
+      renderCierre();
+    }
+
+    function obtenerVentasFiltradas() {
+      const fDesde = document.getElementById("filtroFechaDesde")?.value || "";
+      const fHasta = document.getElementById("filtroFechaHasta")?.value || "";
+      const fUser = document.getElementById("filtroUsuarioVentas")?.value || "TODOS";
+      const fMetodo = document.getElementById("filtroMetodoVentas")?.value || "TODOS";
+      const fEstado = document.getElementById("filtroEstadoVentas")?.value || "TODOS";
+
+      return ventas.filter(v => {
+        const okUser = fUser === "TODOS" || String(v.usuario || "").trim() === fUser;
+        const okMetodo = fMetodo === "TODOS" || String(v.metodo_pago || "Efectivo").trim() === fMetodo;
+        const okEstado = fEstado === "TODOS" || String(v.estado || "Completada") === fEstado;
+        const fIso = v.fecha_iso || formatearFechaISO(v.fecha);
+        const okDesde = !fDesde || (fIso && fIso >= fDesde);
+        const okHasta = !fHasta || (fIso && fIso <= fHasta);
+        return okUser && okMetodo && okEstado && okDesde && okHasta;
+      });
+    }
+
     function renderCierre() {
       const tabla = document.getElementById("tablaVentas");
       if (!tabla) return;
 
-      const filtroUser = document.getElementById("filtroUsuarioVentas")?.value || "TODOS";
-      const ventasFiltradas = ventas.filter(v =>
-        filtroUser === "TODOS" || String(v.usuario || "").trim() === filtroUser
-      );
-
+      const perms = obtenerPermisosRol(usuarioActual?.rol);
+      const ventasFiltradas = obtenerVentasFiltradas();
       tabla.innerHTML = "";
-      let total = 0;
+
+      let bruto = 0;
+      let devueltoTotal = 0;
+      let totalEfectivo = 0;
+      let totalTarjeta = 0;
 
       if (ventasFiltradas.length === 0) {
         tabla.innerHTML = `
           <tr>
-            <td colspan="7" style="text-align:center; padding: 28px; color: var(--texto-secundario);">
-              No hay ventas registradas para este filtro.
+            <td colspan="9" style="text-align:center; padding: 28px; color: var(--texto-secundario);">
+              No hay facturas registradas para los filtros seleccionados.
             </td>
           </tr>
         `;
       } else {
         ventasFiltradas.forEach(v => {
-          const monto = Number(String(v.total || 0).replace(/[^0-9.-]+/g, ""));
-          total += monto;
+          const monto = Number(v.total || 0);
+          const dev = Number(v.monto_devuelto || 0);
+          const neto = Math.max(0, monto - dev);
+          const recibido = Number(v.recibido !== undefined ? v.recibido : monto);
+          const vuelto = Number(v.cambio !== undefined ? v.cambio : Math.max(0, recibido - monto));
+          const estado = v.estado || "Completada";
+
+          bruto += monto;
+          devueltoTotal += dev;
+          if ((v.metodo_pago || "Efectivo") === "Tarjeta") totalTarjeta += neto;
+          else totalEfectivo += neto;
+
+          let badgeEstado = '<span class="badge badge-ok">Completada</span>';
+          if (estado === "Devuelta") badgeEstado = '<span class="badge badge-low">Devuelta</span>';
+          else if (estado === "Devolución Parcial") badgeEstado = '<span class="badge badge-warn">Dev. Parcial</span>';
 
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td><span class="code-pill">${v.id_venta || "-"}</span></td>
-            <td>${v.fecha || "-"}</td>
-            <td>${v.hora || "-"}</td>
+            <td>${v.fecha || "-"} <small style="color:var(--texto-secundario);">${v.hora || ""}</small></td>
             <td><span class="badge badge-user">${v.usuario || "N/A"}</span></td>
-            <td><span class="badge badge-cat">${v.metodo_pago || v.metodo || "Efectivo"}</span></td>
-            <td><strong>$${monto.toFixed(2)}</strong></td>
-            <td style="max-width:320px; font-size:12px; color:var(--texto-secundario);">${v.detalle_items || "-"}</td>
+            <td><span class="badge badge-cat">${v.metodo_pago || "Efectivo"}</span></td>
+            <td>
+              <strong>$${monto.toFixed(2)}</strong>
+              ${dev > 0 ? `<div style="font-size:11px; color:var(--peligro);">Dev: -$${dev.toFixed(2)}</div>` : ""}
+            </td>
+            <td>
+              <div style="font-size:12px;">Rec: $${recibido.toFixed(2)}</div>
+              <div style="font-size:12px; color:var(--verde-pino); font-weight:700;">Vuelto: $${vuelto.toFixed(2)}</div>
+            </td>
+            <td>${badgeEstado}</td>
+            <td style="max-width:260px; font-size:12px; color:var(--texto-secundario);">${v.detalle_items || "-"}</td>
+            <td class="no-print">
+              <div class="acciones">
+                <button class="btn btn-soft btn-sm" onclick="verTicketPorId('${v.id_venta}')" title="Ver e imprimir ticket">
+                  <i data-lucide="receipt" width="14" height="14"></i>
+                </button>
+                ${perms.puedeDevolver && estado !== "Devuelta" ? `
+                <button class="btn btn-danger btn-sm" onclick="abrirModalDevolucion('${v.id_venta}')" title="Devolución y retorno a inventario">
+                  <i data-lucide="undo-2" width="14" height="14"></i>
+                </button>` : ""}
+              </div>
+            </td>
           `;
           tabla.appendChild(tr);
         });
       }
 
-      const promedio = ventasFiltradas.length > 0 ? (total / ventasFiltradas.length) : 0;
+      const netoTotal = Math.max(0, bruto - devueltoTotal);
 
       document.getElementById("dashboardCierre").innerHTML = `
         <div class="kpi-card">
-          <div class="kpi-icon pink">
-            <i data-lucide="shopping-bag"></i>
-          </div>
+          <div class="kpi-icon pink"><i data-lucide="receipt"></i></div>
           <div class="kpi-info">
-            <span>Ventas (${filtroUser === "TODOS" ? "Global" : filtroUser})</span>
+            <span>Facturas Emitidas</span>
             <strong>${ventasFiltradas.length}</strong>
           </div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-icon green">
-            <i data-lucide="dollar-sign"></i>
-          </div>
+          <div class="kpi-icon green"><i data-lucide="dollar-sign"></i></div>
           <div class="kpi-info">
-            <span>Ingresos Totales</span>
-            <strong>$${total.toFixed(2)}</strong>
+            <span>Facturado Neto</span>
+            <strong>$${netoTotal.toFixed(2)}</strong>
           </div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-icon pink">
-            <i data-lucide="trending-up"></i>
-          </div>
+          <div class="kpi-icon amber"><i data-lucide="wallet"></i></div>
           <div class="kpi-info">
-            <span>Ticket Promedio</span>
-            <strong>$${promedio.toFixed(2)}</strong>
+            <span>Efectivo / Tarjeta</span>
+            <strong style="font-size:15px;">$${totalEfectivo.toFixed(2)} / $${totalTarjeta.toFixed(2)}</strong>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon red"><i data-lucide="undo-2"></i></div>
+          <div class="kpi-info">
+            <span>Total Devoluciones</span>
+            <strong>-$${devueltoTotal.toFixed(2)}</strong>
           </div>
         </div>
       `;
 
       lucide.createIcons();
+    }
+
+    function exportarFacturacionExcel() {
+      const filtradas = obtenerVentasFiltradas();
+      if (filtradas.length === 0) return alert("No hay facturas para exportar.");
+      const filas = filtradas.map(v => ({
+        ID_Factura: v.id_venta,
+        Fecha: v.fecha,
+        Hora: v.hora,
+        Usuario: v.usuario,
+        Metodo_Pago: v.metodo_pago,
+        Total_Venta: Number(v.total || 0),
+        Monto_Recibido: Number(v.recibido !== undefined ? v.recibido : v.total),
+        Vuelto_Cambio: Number(v.cambio || 0),
+        Monto_Devuelto: Number(v.monto_devuelto || 0),
+        Total_Neto: Math.max(0, Number(v.total || 0) - Number(v.monto_devuelto || 0)),
+        Estado: v.estado || "Completada",
+        Detalle_Articulos: v.detalle_items
+      }));
+      const ws = XLSX.utils.json_to_sheet(filas);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Reporte_Facturacion");
+      XLSX.writeFile(wb, "reporte_facturacion.xlsx");
+    }
+
+    function imprimirReporteFacturacion() {
+      document.body.classList.add("printing-report");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-report"), 300);
     }
 
     /* =====================================
